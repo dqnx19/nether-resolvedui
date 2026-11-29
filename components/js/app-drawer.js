@@ -2,7 +2,7 @@ import { applyStyles } from "../internal/applyStyles.js"
 
 export function useStyles() {
     applyStyles(`
-        app-drawer {
+        .app-drawer {
     display: none;
     flex-direction: column;
 
