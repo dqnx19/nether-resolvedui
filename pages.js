@@ -8,7 +8,6 @@ import * as Header from "./components/js/header.js"
 import * as Main from "./components/js/main.js"
 import * as Footer from "./components/js/footer.js"
 
-
 App.useStyles();
 Headings.useStyles();
 Cards.useStyles();
@@ -32,6 +31,11 @@ App.create({
 const maindb = await fetch("json/pages.json").then(r => r.json());
 
 vorxel.createElement({
+    element: "header",
+    parent: document.body
+})
+
+vorxel.createElement({
     element: "main",
     parent: document.body
 })
@@ -40,6 +44,9 @@ vorxel.createElement({
     element: "footer",
     parent: document.body
 })
+
+import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
+setAppDrawerContent();
 
 vorxel.setHTML({
     selector: "footer",
@@ -112,16 +119,18 @@ async function showComponents() {
 
     const components = await fetch("json/components.json").then(r => r.json());
 
-    components.forEach(async component => {
-        const readme = await fetch(`components/md/${component.techname}.md`).then(r => r.text());
+
+    for (const component of components) {
+        const readme = await fetch(`components/md/${component.techname}.md`)
+            .then(r => r.text());
 
         Tabs.addTab({
             title: component.name,
             id: component.techname,
             parent: "components",
             innerHTML: marked.parse(readme)
-        })
-    })
+        });
+    }
 }
 
 async function showAbout() {
@@ -142,7 +151,6 @@ async function showAbout() {
         selector: "main",
         content: marked.parse(await fetch("readme.md").then(readme => readme.text()))
     })
-
 }
 
 showHome();
