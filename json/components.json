@@ -1,13 +1,5 @@
 [
     {
-        "techname": "payment-card",
-        "name": "Payment Card"
-    },
-    {
-        "techname": "text",
-        "name": "Text"
-    },
-    {
         "techname": "app",
         "name": "App"
     },
@@ -68,6 +60,10 @@
         "name": "Menu Bar"
     },
     {
+        "techname": "payment-card",
+        "name": "Payment Card"
+    },
+    {
         "techname": "payment-terminal",
         "name": "Payment Terminal"
     },
@@ -86,6 +82,10 @@
     {
         "techname": "tabs",
         "name": "Tabs"
+    },
+    {
+        "techname": "text",
+        "name": "Text"
     },
     {
         "techname": "timeline",
