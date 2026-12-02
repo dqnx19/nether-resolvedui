@@ -39,32 +39,25 @@ export function useStyles() {
 }
 
 export function create(options = {}) {
+    const id = options.id;
+    const logo = options.logo;
+    const parent = options.parent;
+
     const header = document.createElement("header");
+    header.dataset.id = id ?? "";
+    if (logo) {
+        const container = document.createElement("div");
+        container.className = "logo";
+        header.appendChild(container);
 
-    if (options.class) {
-        header.classList.add(options.class);
+        const image = document.createElement("img");
+        image.src = logo;
+        container.appendChild(image);
     }
 
-    if (options.id) {
-        header.dataset.id = options.id;
-    }
-
-    if (options.logo) {
-        const logo = document.createElement("img");
-
-        logo.src = options.logo;
-        header.appendChild(logo);
-    }
-
-    if (options.parent) {
-        const parent = typeof options.parent === "string"
-            ? document.querySelector(options.parent)
-            : options.parent;
-
-        if (parent) {
-            parent.appendChild(header);
-        }
-    }
+    typeof parent === "string"
+        ? document.querySelector(parent).appendChild(header)
+        : parent.appendChild(header)
 
     return header;
 }

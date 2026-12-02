@@ -7,7 +7,6 @@ Header.useStyles()
 
 ```javascript
 Header.create({
-    class: "",
     id: "",
     logo: "",
     parent: ""
