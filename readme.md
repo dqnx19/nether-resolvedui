@@ -2,12 +2,5 @@
 
 Modern UI components for building responsive websites
 
-## Features
-- Ready-to-use UI components
-- Responsive design
-- Easy integration
-- Lightweight
-- Vanilla HTML, CSS & JavaScript
-
-##  Notes
-> it is reccommended to download the source code file and place it in your project folder because the files from cdn can be modified with no backwards compatibility which can result into state when your code is not working correctly
+## Libraries
+- [Lucide](https://lucide.dev/) – Icons (ISC License)
