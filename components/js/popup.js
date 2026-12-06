@@ -12,7 +12,7 @@ export function useStyles() {
     max-width: 450px;
     padding: 24px;
 
-    background-color: #ffffff;
+    background-color: var(--bg);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -25,7 +25,10 @@ export function useStyles() {
 
     border-radius: 10px;
     width: 100%;
+    border: none;
 }
+
+
     `)
 }
 

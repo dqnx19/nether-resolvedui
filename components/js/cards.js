@@ -18,7 +18,7 @@ export function useStyles() {
     align-items: center;
     gap: 16px;
     padding: 20px;
-    background: #1e1f20;
+    background: var(--bg);
     border-radius: 20px;
     transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
     font-size: unset;
