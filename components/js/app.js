@@ -17,17 +17,21 @@ body {
     min-height: 100vh;
     overflow: hidden;
     text-rendering: optimizeLegibility;
-    background-color: var(--background-color);
+    background-color: var(--body-bg);
 }
 
 :root,
 [data-theme="light"] {
-    --background-color: #f8fafd;
+    --body-bg: #f8fafd;
+    --bg: #ebf3ff;
+    --bg: #ededed;
     --color: black;
 }
 
 [data-theme="dark"] {
-    --background-color: #1b1b1b;
+    --body-bg: #1b1b1b;
+    --bg: #1e1f20;
+    --bg-hover: #2d2e2e;
     --color: white;
 }
 `)
