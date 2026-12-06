@@ -3,13 +3,13 @@ import { applyStyles } from "../internal/applyStyles.js"
 export function useStyles() {
     applyStyles(`
         main {
-    margin: 125px auto;
+    margin-left: 300px;
+    margin-right: 300px;
 
     width: calc(100% - 40px);
     max-width: 1200px;
 
     height: calc(100vh - 200px);
-
     border-radius: 20px;
     padding: 16px;
 
@@ -17,6 +17,7 @@ export function useStyles() {
     overflow-x: hidden;
 
     box-sizing: border-box;
+    background: var(--main-bg);
 }
 
 main > * {
@@ -54,19 +55,8 @@ main {
 @media(max-width: 600px) {
     main {
         width: calc(100% - 20px);
-        margin: 125px 10px;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    main {
-        background-color: #131314;
-    }
-}
-
-@media (prefers-color-scheme: light) {
-    main {
-        background-color: #ffffff;
+        margin-left: 10px;
+        margin-right: 10px;
     }
 }
     `)

@@ -14,7 +14,6 @@ export function useStyles() {
 
 /* Header */
 th {
-    font-family: 'Lexend', sans-serif;
     font-weight: 600;
     font-size: 15px;
     text-align: left;
@@ -26,7 +25,6 @@ th {
 
 /* Cells */
 td {
-    font-family: 'Lexend', sans-serif;
     font-weight: 400;
     font-size: 15px;
     padding: 14px 18px;

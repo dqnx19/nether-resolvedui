@@ -15,7 +15,6 @@ export function useStyles() {
     flex-direction: row;
     gap: 5px;
     padding: 10px;
-    z-index: 1000;
     overflow-x: auto;
     align-items: flex-end;
 }

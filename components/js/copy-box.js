@@ -35,7 +35,6 @@ export function useStyles() {
 }
 
 .copy-box .body .code {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     color: #e6e6e6;
     line-height: 1.5;

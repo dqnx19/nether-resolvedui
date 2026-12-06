@@ -3,7 +3,6 @@ import { applyStyles } from "../internal/applyStyles.js"
 export function useStyles() {
     applyStyles(`
         h1 {
-    font-family: 'Lexend', sans-serif;
     font-size: 30px;
     font-weight: bold;
     color: var(--color);
@@ -15,7 +14,6 @@ export function useStyles() {
 }
 
 h2 {
-    font-family: 'Lexend', sans-serif;
     font-size: 24px;
     font-weight: bold;
     color: var(--color);
