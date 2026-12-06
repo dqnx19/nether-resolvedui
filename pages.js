@@ -7,6 +7,7 @@ import * as Tabs from "./components/js/tabs.js"
 import * as Header from "./components/js/header.js"
 import * as Main from "./components/js/main.js"
 import * as Footer from "./components/js/footer.js"
+import * as contactCard from "./components/js/contact-card.js"
 
 App.useStyles();
 Headings.useStyles();
@@ -15,11 +16,7 @@ Tabs.useStyles();
 Header.useStyles();
 Main.useStyles();
 Footer.useStyles();
-
-/* vorxel.importJS([
-    { src: "https://nether.click/js/import-app-drawer.js" },
-    { src: "https://nether.click/js/import-app-check.js" },
-]);*/
+contactCard.useStyles();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
@@ -146,10 +143,10 @@ async function showAbout() {
         parent: "main",
         content: "About"
     })
-
-    vorxel.setHTML({
-        selector: "main",
-        content: marked.parse(await fetch("readme.md").then(readme => readme.text()))
+    
+    contactCard.create({
+        parent: "main",
+        website: "web-ui.nether.click"
     })
 }
 
