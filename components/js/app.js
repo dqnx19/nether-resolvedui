@@ -23,13 +23,15 @@ body {
 :root,
 [data-theme="light"] {
     --body-bg: #f8fafd;
+    --main-bg: #ffffff;
     --bg: #ebf3ff;
-    --bg: #ededed;
+    --bg-hover: #ededed;
     --color: black;
 }
 
 [data-theme="dark"] {
     --body-bg: #1b1b1b;
+    --main-bg: #131314;
     --bg: #1e1f20;
     --bg-hover: #2d2e2e;
     --color: white;
