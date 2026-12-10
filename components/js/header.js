@@ -3,7 +3,6 @@ import { applyStyles } from "../internal/applyStyles.js"
 export function useStyles() {
     applyStyles(`
         header {
-    position: fixed;
     top: 0;
     left: 0;
     right: 0;
