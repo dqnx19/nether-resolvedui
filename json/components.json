@@ -1,98 +1,26 @@
 [
-    {
-        "techname": "app",
-        "name": "App"
-    },
-    {
-        "techname": "app-drawer",
-        "name": "App Drawer"
-    },
-    {
-        "techname": "button",
-        "name": "Button"
-    },
-    {
-        "techname": "cards",
-        "name": "Cards"
-    },
-    {
-        "techname": "copy-box",
-        "name": "Copy Box"
-    },
-    {
-        "techname": "details-panel",
-        "name": "Details Panel"
-    },
-    {
-        "techname": "footer",
-        "name": "Footer"
-    },
-    {
-        "techname": "form",
-        "name": "Form"
-    },
-    {
-        "techname": "grouped-list",
-        "name": "Grouped List"
-    },
-    {
-        "techname": "header",
-        "name": "Header"
-    },
-    {
-        "techname": "headings",
-        "name": "Headings"
-    },
-    {
-        "techname": "image",
-        "name": "Image"
-    },
-    {
-        "techname": "lists",
-        "name": "Lists"
-    },
-    {
-        "techname": "main",
-        "name": "Main"
-    },
-    {
-        "techname": "menu-bar",
-        "name": "Menu Bar"
-    },
-    {
-        "techname": "payment-card",
-        "name": "Payment Card"
-    },
-    {
-        "techname": "payment-terminal",
-        "name": "Payment Terminal"
-    },
-    {
-        "techname": "popup",
-        "name": "Popup"
-    },
-    {
-        "techname": "services-icons",
-        "name": "Services Icons"
-    },
-    {
-        "techname": "table",
-        "name": "Table"
-    },
-    {
-        "techname": "tabs",
-        "name": "Tabs"
-    },
-    {
-        "techname": "text",
-        "name": "Text"
-    },
-    {
-        "techname": "timeline",
-        "name": "Timeline"
-    },
-    {
-        "techname": "train-formation",
-        "name": "Train Formation"
-    }
+    "App",
+    "AppDrawer",
+    "Button",
+    "Cards",
+    "CopyBox",
+    "DetailsPanel",
+    "Footer",
+    "Form",
+    "GroupedList",
+    "Header",
+    "Headings",
+    "Image",
+    "Lists",
+    "Main",
+    "MenuBar",
+    "PaymentCard",
+    "PaymentTerminal",
+    "Popup",
+    "ServicesIcons",
+    "Table",
+    "Tabs",
+    "Text",
+    "Timeline",
+    "TrainFormation"
 ]
