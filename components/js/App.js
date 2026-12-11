@@ -1,9 +1,10 @@
 import { applyStyles } from "../internal/applyStyles.js"
+import { marked } from "../lib/marked.js"
 
 export function useStyles() {
     applyStyles(`
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
         [data-font="fredoka"] {
     --font: 'Fredoka', sans-serif;
@@ -19,7 +20,10 @@ export function useStyles() {
     box-sizing: border-box;
     color: var(--color);
     font-family: var(--font);
-    font-weight: 400;
+    font-weight: 600;
+    font-style: normal;
+    font-width: normal;
+    opacity: 1;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -93,4 +97,11 @@ export function setFont(options = {}) {
     if (document.body) {
         document.body.dataset.font = font;
     }
+}
+
+export function parseMarkdown(options = {}) {
+    const input = options.input;
+
+    const output = marked.parse(input);
+    return output;
 }

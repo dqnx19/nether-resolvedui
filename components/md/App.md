@@ -39,3 +39,11 @@ app.setLanguage({
 App.setFont({
     font: "" // app font
 })
+```
+
+## API - parseMarkdown
+```javascript
+App.parseMarkdown({
+    input: "" // markdown
+})
+```
