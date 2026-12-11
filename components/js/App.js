@@ -2,13 +2,24 @@ import { applyStyles } from "../internal/applyStyles.js"
 
 export function useStyles() {
     applyStyles(`
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+        [data-font="fredoka"] {
+    --font: 'Fredoka', sans-serif;
+}
+
+[data-font="jetbrains-mono"] {
+    --font: 'JetBrains Mono', monospace;
+}
+
         * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     color: var(--color);
-    font-family: 'Lexend', sans-serif;
-    font-weight: bold;
+    font-family: var(--font);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -41,7 +52,8 @@ body {
 
 export function create(options = {}) {
     const theme = options.theme ?? "light";
-    const language = options.language;
+    const language = options.language ?? "en";
+    const font = options.font ?? "jetbrains-mono";
 
     if (!document.body) {
         const body = document.createElement("body");
@@ -52,6 +64,7 @@ export function create(options = {}) {
 
     body.dataset.theme = theme;
     body.dataset.language = language;
+    body.dataset.font = font;
 
     return body;
 }
@@ -72,4 +85,12 @@ export function setLanguage(options = {}) {
 
     const body = document.body;
     if (body) body.dataset.language = language;
+}
+
+export function setFont(options = {}) {
+    const font = options.font ?? "jetbrains-mono";
+
+    if (document.body) {
+        document.body.dataset.font = font;
+    }
 }
