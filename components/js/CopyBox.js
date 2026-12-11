@@ -1,55 +1,64 @@
 import { applyStyles } from "../internal/applyStyles.js"
+import { marked } from "../lib/marked.js";
 
 export function useStyles() {
     applyStyles(`
         .copy-box {
     display: flex;
-    gap: 5px;
     flex-direction: column;
     overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--bg);
 }
 
-.copy-box > * {
-    background-color: var(--background-color);
+.copy-box:hover {
+    background-color: var(--bg-hover);
 }
 
 .copy-box .head {
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
     display: flex;
     align-items: center;
     padding: 16px 20px;
     font-weight: 600;
-    font-size: 1.05rem;
     color: #f0f0f0;
+}
+
+.copy-box .head .language {
+    font-size: 1rem;
 }
 
 .copy-box .body {
     padding: 20px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
+    font-size: 1rem;
 }
 
 .copy-box .body .code {
-    font-size: 0.95rem;
-    color: #e6e6e6;
+    font-size: 1rem;
+    color: var(--color);
     line-height: 1.5;
     white-space: pre-wrap;
     font-weight: 100;
 }
-
-:root,
-[data-theme="light"] {
-    --background-color: #f0f2f5;
+`)
 }
 
-[data-theme="dark"] {
-    --background-color: #2c2e35;
-}`)
+export function setupMarkdown() {
+    marked.use({
+        renderer: {
+            code({ text, lang }) {
+                return `
+                    <div class="copy-box">
+                        <div class="head">
+                            <span class="language">${lang ?? ""}</span>
+                        </div>
+                        <div class="body">
+                            <div class="code">${text}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    });
 }
 
 export function create(options = {}) {

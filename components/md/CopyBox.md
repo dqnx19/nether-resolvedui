@@ -3,6 +3,11 @@
 copyBox.useStyles();
 ```
 
+## API - setupMarkdown
+```javascript
+CopyBox.setupMarkdown();
+```
+
 ## API - Create
 ```javascript
 copyBox.create({
