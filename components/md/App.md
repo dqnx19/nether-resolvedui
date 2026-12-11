@@ -8,7 +8,8 @@ appDrawer.useStyles();
 ```javascript
 app.create({
     theme: "", // application theme
-    language: "" // application language
+    language: "", // application language
+    font: "" // app font
 })
 ```
 
@@ -32,3 +33,9 @@ app.setLanguage({
     language: "" // new application language
 })
 ```
+
+## API - setFont
+```javascript
+App.setFont({
+    font: "" // app font
+})
