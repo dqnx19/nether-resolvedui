@@ -1,13 +1,12 @@
 import * as vorxel from "https://vorxel.nether.click/vorxel/vorxel.js"
-import { marked } from "./lib/marked.js";
-import * as App from "./components/js/app.js"
-import * as Headings from "./components/js/headings.js"
-import * as Cards from "./components/js/cards.js"
-import * as Tabs from "./components/js/tabs.js"
-import * as Header from "./components/js/header.js"
-import * as Main from "./components/js/main.js"
-import * as Footer from "./components/js/footer.js"
-import * as contactCard from "./components/js/contact-card.js"
+import * as App from "./components/js/App.js"
+import * as Headings from "./components/js/Heading.js"
+import * as Cards from "./components/js/Cards.js"
+import * as Tabs from "./components/js/Tabs.js"
+import * as Header from "./components/js/Header.js"
+import * as Main from "./components/js/Main.js"
+import * as Footer from "./components/js/Footer.js"
+import * as ContactCard from "./components/js/ContactCard.js"
 
 App.useStyles();
 Headings.useStyles();
@@ -16,7 +15,7 @@ Tabs.useStyles();
 Header.useStyles();
 Main.useStyles();
 Footer.useStyles();
-contactCard.useStyles();
+ContactCard.useStyles();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
@@ -42,8 +41,8 @@ vorxel.createElement({
     parent: document.body
 })
 
-import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
-setAppDrawerContent();
+/*import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
+setAppDrawerContent();*/
 
 vorxel.setHTML({
     selector: "footer",
@@ -64,7 +63,7 @@ window.showHome = showHome
 window.showComponents = showComponents
 window.showAbout = showAbout
 
-async function showHome() {
+function showHome() {
     vorxel.scrollUp();
     vorxel.setTitle({ title: "Nether Web UI" });
     vorxel.setHTML({
@@ -116,21 +115,20 @@ async function showComponents() {
 
     const components = await fetch("json/components.json").then(r => r.json());
 
-
     for (const component of components) {
-        const readme = await fetch(`components/md/${component.techname}.md`)
+        const readme = await fetch(`components/md/${component}.md`)
             .then(r => r.text());
 
         Tabs.addTab({
-            title: component.name,
-            id: component.techname,
+            title: component,
+            id: component,
             parent: "components",
-            innerHTML: marked.parse(readme)
+            innerHTML: vorxel.parseMarkdown({ input: readme })
         });
     }
 }
 
-async function showAbout() {
+function showAbout() {
     vorxel.scrollUp();
     vorxel.setTitle("About - Nether Web UI");
     vorxel.setHTML({
@@ -144,7 +142,7 @@ async function showAbout() {
         content: "About"
     })
     
-    contactCard.create({
+    ContactCard.create({
         parent: "main",
         website: "web-ui.nether.click"
     })
