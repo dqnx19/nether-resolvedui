@@ -47,29 +47,28 @@ button:not(header button, footer button):focus-visible {
     `)
 }
 
+
 export function create(options = {}) {
     const button = document.createElement("button");
 
-    if (options.class) {
-        button.classList.add(options.class);
-    };
+    const id = options.id;
+    const onclick = options.onclick;
+    const parent = options.parent;
 
-    if (options.id) {
-        button.id = options.id;
+    if (id) {
+        button.dataset.id = id;
     }
 
-    if (typeof options.onclick === "string") {
-        button.onclick = new Function("event", options.onclick);
-    };
+    if (typeof onclick === "function") {
+        button.addEventListener("click", onclick);
+    }
 
-    if (options.parent) {
-        const parent = typeof options.parent === "string"
-            ? document.querySelector(options.parent)
-            : options.parent;
+    if (parent) {
+        const element = typeof parent === "string"
+            ? document.querySelector(parent)
+            : parent;
 
-        if (parent) {
-            parent.appendChild(button);
-        }
+        element?.appendChild(button);
     }
 
     return button;
