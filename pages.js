@@ -7,6 +7,7 @@ import * as Header from "./components/js/Header.js"
 import * as Main from "./components/js/Main.js"
 import * as Footer from "./components/js/Footer.js"
 import * as ContactCard from "./components/js/ContactCard.js"
+import * as CopyBox from "./components/js/CopyBox.js"
 
 App.useStyles();
 Headings.useStyles();
@@ -16,12 +17,16 @@ Header.useStyles();
 Main.useStyles();
 Footer.useStyles();
 ContactCard.useStyles();
+CopyBox.useStyles();
+
+CopyBox.setupMarkdown();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
 App.create({
     language: "en",
-    theme: "dark"
+    theme: "dark",
+    font: "fredoka"
 })
 
 const maindb = await fetch("json/pages.json").then(r => r.json());
@@ -123,7 +128,7 @@ async function showComponents() {
             title: component,
             id: component,
             parent: "components",
-            innerHTML: vorxel.parseMarkdown({ input: readme })
+            innerHTML: App.parseMarkdown({ input: readme })
         });
     }
 }
