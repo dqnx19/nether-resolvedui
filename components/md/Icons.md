@@ -1,4 +1,4 @@
 ## API - useStyles
 ```javascript
-servicesIcons.useStyles()
+Icons.useStyles()
 ```
