@@ -38,12 +38,9 @@ export function useStyles() {
 }
 
 export function create(options = {}) {
-    const id = options.id;
     const logo = options.logo;
-    const parent = options.parent;
 
     const header = document.createElement("header");
-    header.dataset.id = id ?? "";
     if (logo) {
         const container = document.createElement("div");
         container.className = "logo";
@@ -54,9 +51,7 @@ export function create(options = {}) {
         container.appendChild(image);
     }
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(header)
-        : parent.appendChild(header)
+    document.body.appendChild(header);
 
     return header;
 }
