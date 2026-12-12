@@ -40,7 +40,7 @@ footer .screen img {
     border-radius: 0px;
 }
 
-footer .screen:hover, {
+footer .screen:hover {
     transform: scale(1.06);
     background: rgba(255, 255, 255, 0.15);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
@@ -51,10 +51,9 @@ footer .screen:hover, {
 export function create(options = {}) {
     const footer = document.createElement("footer");
 
-    footer.dataset.id = options.id ?? "";
     (options.screens ?? []).forEach(screen => {
         const screenButton = document.createElement("button");
-        screenButton.className = "screen-button";
+        screenButton.className = "screen";
         
         const image = document.createElement("img");
         image.src = screen.image;
@@ -67,9 +66,7 @@ export function create(options = {}) {
         footer.appendChild(screenButton)
     });
 
-    typeof options.parent === "string"
-        ? document.querySelector(options.parent).appendChild(footer)
-        : options.parent.appendChild(footer)
+    document.body.appendChild(footer);
 
     return footer;
 }
