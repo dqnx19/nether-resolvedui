@@ -52,6 +52,7 @@ export function create(options = {}) {
     const button = document.createElement("button");
 
     const id = options.id;
+    const text = options.text;
     const onclick = options.onclick;
     const parent = options.parent;
 
@@ -59,17 +60,15 @@ export function create(options = {}) {
         button.dataset.id = id;
     }
 
-    if (typeof onclick === "function") {
-        button.addEventListener("click", onclick);
-    }
+    button.textContent = text
 
-    if (parent) {
-        const element = typeof parent === "string"
-            ? document.querySelector(parent)
-            : parent;
+    typeof onclick === "function"
+        ? button.addEventListener("click", onclick())
+        : button.addEventListener("click", eval(onclick))
 
-        element?.appendChild(button);
-    }
+    typeof parent === "string"
+        ? document.querySelector(parent).appendChild(button)
+        : parent.appendChild(button)
 
     return button;
 }

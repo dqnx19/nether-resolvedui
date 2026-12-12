@@ -8,6 +8,7 @@ Button.useStyles()
 ```javascript
 Button.create({
     id: "",
+    text: "",
     onclick: "",
     parent: ""
 })
