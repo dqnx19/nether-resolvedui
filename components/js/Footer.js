@@ -19,8 +19,7 @@ export function useStyles() {
     align-items: flex-end;
 }
 
-footer button,
-footer a {
+footer .screen {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -34,19 +33,43 @@ footer a {
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-footer button img,
-footer a img {
+footer .screen img {
     width: 40px;
     height: 40px;
     pointer-events: none;
     border-radius: 0px;
 }
 
-footer button:hover,
-footer a:hover {
+footer .screen:hover, {
     transform: scale(1.06);
     background: rgba(255, 255, 255, 0.15);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
     `);
+}
+
+export function create(options = {}) {
+    const footer = document.createElement("footer");
+
+    footer.dataset.id = options.id ?? "";
+    (options.screens ?? []).forEach(screen => {
+        const screenButton = document.createElement("button");
+        screenButton.className = "screen-button";
+        
+        const image = document.createElement("img");
+        image.src = screen.image;
+        screenButton.appendChild(image);
+
+        typeof screen.onclick === "function"
+            ? screenButton.addEventListener("click", () => { screen.onclick() })
+            : screenButton.addEventListener("click", () => { eval(screen.onclick )})
+
+        footer.appendChild(screenButton)
+    });
+
+    typeof options.parent === "string"
+        ? document.querySelector(options.parent).appendChild(footer)
+        : options.parent.appendChild(footer)
+
+    return footer;
 }
