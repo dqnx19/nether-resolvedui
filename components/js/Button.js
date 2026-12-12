@@ -63,7 +63,7 @@ export function create(options = {}) {
     button.textContent = text
 
     typeof onclick === "function"
-        ? button.addEventListener("click", onclick())
+        ? button.addEventListener("click", onclick)
         : button.addEventListener("click", eval(onclick))
 
     typeof parent === "string"
