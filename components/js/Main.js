@@ -64,6 +64,7 @@ main {
 
 export function create() {
     const main = document.createElement("main");
+    document.body.appendChild(main);
 
     return main;
 }
