@@ -8,8 +8,6 @@ export function useStyles() {
     right: 0;
     bottom: 0;
     transition: height 0.1s ease;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
     display: flex;
     justify-content: center;
     flex-direction: row;
