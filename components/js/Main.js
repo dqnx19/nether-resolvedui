@@ -61,3 +61,9 @@ main {
 }
     `)
 }
+
+export function create() {
+    const main = document.createElement("main");
+
+    return main;
+}
