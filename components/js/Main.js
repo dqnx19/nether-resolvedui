@@ -3,8 +3,11 @@ import { applyStyles } from "../internal/applyStyles.js"
 export function useStyles() {
     applyStyles(`
         main {
-    margin-left: 300px;
-    margin-right: 300px;
+        position: fixed;
+    left: 300px;
+    right: 300px;
+    top: 100px;
+    bottom: 100px;
 
     width: calc(100% - 40px);
     max-width: 1200px;
