@@ -23,46 +23,45 @@ CopyBox.setupMarkdown();
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
+const maindb = await fetch("json/pages.json").then(r => r.json());
+
 App.create({
     language: "en",
     theme: "dark",
     font: "fredoka"
 })
 
-const maindb = await fetch("json/pages.json").then(r => r.json());
-
-vorxel.createElement({
-    element: "header",
-    parent: document.body
+Header.create({
+    logo: "img/icons/favicon.svg"
 })
 
-vorxel.createElement({
-    element: "main",
-    parent: document.body
+Main.create()
+
+import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
+setAppDrawerContent();
+
+Footer.create({
+    screens: [
+        {
+            image: "img/icons/favicon.svg",
+            onclick: () => {
+                showHome();
+            }
+        },
+        {
+            image: "img/links-icons/components.svg",
+            onclick: () => {
+                showComponents();
+            }
+        },
+        {
+            image: "img/links-icons/about.svg",
+            onclick: () => {
+                showAbout();
+            }
+        }
+    ]
 })
-
-vorxel.createElement({
-    element: "footer",
-    parent: document.body
-})
-
-/*import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
-setAppDrawerContent();*/
-
-vorxel.setHTML({
-    selector: "footer",
-    content: `
-        <button onclick="showHome()" title="shows home page">
-            <img src="img/icons/favicon.svg" alt="home page link icon">
-        </button>
-        `
-        +
-        maindb.map(element => `
-            <button onclick="${element.func}" title="Shows ${element.name} page">
-                <img src="img/links-icons/${element.techname}.svg" alt="${element.name} page link icon">
-            </button>
-        `).join("")
-});
 
 window.showHome = showHome
 window.showComponents = showComponents
