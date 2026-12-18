@@ -58,8 +58,8 @@ main {
 @media(max-width: 600px) {
     main {
         width: calc(100% - 20px);
-        margin-left: 10px;
-        margin-right: 10px;
+        left: 10px;
+        right: 10px;
     }
 }
     `)
