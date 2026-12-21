@@ -1,8 +1,3 @@
-## Importing API
-```javascript
-import * as appDrawer from "./app-drawer.js";
-```
-
 ## API - useStyles
 ```javascript
 appDrawer.useStyles();
