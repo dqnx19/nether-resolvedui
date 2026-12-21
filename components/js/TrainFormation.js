@@ -2,14 +2,14 @@ import { applyStyles } from "../internal/applyStyles.js"
 
 export function useStyles() {
     applyStyles(`
-        .formation {
+        .train-formation {
     display: flex;
     flex-wrap: wrap;
     overflow-x: visible;
     width: 100%;
 }
 
-.formation > * {
+.train-formation > * {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -32,16 +32,6 @@ export function useStyles() {
 
 .unit-right {
     border-top-right-radius: 50px;
-}
-
-.bus-front {
-    width: 200px;
-    border-radius: 10px;
-}
-
-.bus-rear {
-    width: 100px;
-    border-radius: 10px;
 }
     `)
 }
