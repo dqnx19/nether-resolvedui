@@ -9,35 +9,40 @@ export function useStyles() {
     overflow: hidden;
     border-radius: 10px;
     background-color: var(--bg);
+    flex: 1;
 }
 
 .copy-box:hover {
     background-color: var(--bg-hover);
 }
 
-.copy-box .head {
+.copy-box .language {
     display: flex;
     align-items: center;
-    padding: 16px 20px;
+    padding: 16px 40px;
     font-weight: 600;
     color: #f0f0f0;
-}
-
-.copy-box .head .language {
     font-size: 1rem;
 }
 
-.copy-box .body {
+.copy-box .lines {
     padding: 20px;
-    font-size: 1rem;
-}
-
-.copy-box .body .code {
     font-size: 1rem;
     color: var(--color);
     line-height: 1.5;
     white-space: pre-wrap;
     font-weight: 100;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.copy-box .lines .line-number {
+    border-right: 1px solid #776655;
+    padding-right: 10px;
+}
+
+.copy-box .lines .line-code {
+    padding-left: 10px;
 }
 `)
 }
@@ -46,16 +51,7 @@ export function setupMarkdown() {
     marked.use({
         renderer: {
             code({ text, lang }) {
-                return `
-                    <div class="copy-box">
-                        <div class="head">
-                            <span class="language">${lang ?? ""}</span>
-                        </div>
-                        <div class="body">
-                            <div class="code">${text}</div>
-                        </div>
-                    </div>
-                `;
+                return create({ language: lang, code: text }).outerHTML
             }
         }
     });
@@ -67,21 +63,32 @@ export function create(options = {}) {
     const code = options.code;
     const parent = options.parent;
 
+    const lines = code.split("\n");
+
     const copyBoxDiv = document.createElement("div");
     copyBoxDiv.className = "copy-box";
     copyBoxDiv.dataset.id = id;
 
-    const copyBoxHead = document.createElement("div");
-    copyBoxHead.innerText = language;
-    copyBoxDiv.appendChild(copyBoxHead);
+    const CopyBoxLanguage = document.createElement("div");
+    CopyBoxLanguage.className = "language";
+    CopyBoxLanguage.innerText = language;
+    copyBoxDiv.appendChild(CopyBoxLanguage);
 
-    const copyBoxBody = document.createElement("div");
-    copyBoxBody.innerText = code;
-    copyBoxDiv.appendChild(copyBoxBody);
+    const CopyBoxLines = document.createElement("div");
+    CopyBoxLines.className = "lines";
+    CopyBoxLines.innerHTML = lines.map((line, index) => {
+        return `
+            <div class="line-number">${index + 1}</div>
+            <div class="line-code">${line}</div>
+        `
+    }).join("");
+    copyBoxDiv.appendChild(CopyBoxLines);
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(copyBoxDiv)
-        : parent.appendChild(copyBoxDiv)
+    if (parent) {
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(copyBoxDiv)
+            : parent.appendChild(copyBoxDiv)
+    }
 
     return copyBoxDiv;
 }
@@ -97,5 +104,13 @@ export function changeCode(options = {}) {
     const id = options.id;
     const code = options.code;
 
-    document.querySelector(`.copy-box[data-id="${id}"] .body .code`).textContent = code;
+    const lines = code.split("\n");
+
+    const box = document.querySelector(`.copy-box[data-id="${id}"] .body .code`);
+
+    box.innerHTML = lines.map((line, index) => {
+        return `
+            <div>${index + 1} ${line}</div>
+        `
+    }).join("");;
 }
