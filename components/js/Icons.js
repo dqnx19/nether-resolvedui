@@ -2,15 +2,9 @@ import { applyStyles } from "../internal/applyStyles";
 
 export function useStyles() {
     applyStyles(`
-        .services-icons img {
-    width: 50px;
-    height: 50px;
-    filter: brightness(0);
-}
-
-@media (prefers-color-scheme: dark) {
-    .services-icons img {
-        filter: brightness(0) invert(1);
-    }
-}`)
+        .icons img {
+            width: 50px;
+            height: 50px;
+        }
+    `)
 }
