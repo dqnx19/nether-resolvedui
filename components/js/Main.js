@@ -9,11 +9,7 @@ export function useStyles() {
     top: 100px;
     bottom: 100px;
 
-    width: calc(100% - 40px);
-    max-width: 1200px;
-
-    height: calc(100vh - 200px);
-    border-radius: 20px;
+        border-radius: 20px;
     padding: 16px;
 
     overflow-y: auto;
