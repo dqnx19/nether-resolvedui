@@ -35,3 +35,29 @@ export function useStyles() {
 }
     `)
 }
+
+export function create(options = {}) {
+    const parent = options.parent;
+    const id = options.id;
+    const objects = options.objects;
+
+    const TrainFormationDiv = document.createElement("div");
+    
+    TrainFormationDiv.dataset.id = id;
+
+    objects.forEach(object => {
+        const TrainFormationObject = document.createElement("div");
+
+        if (["locomotive", "unit-left", "unit-right"].includes(object.type)) {
+            TrainFormationObject.className = object.type
+        }
+
+        TrainFormationDiv.appendChild(TrainFormationObject);
+    });
+
+    typeof parent === "string"
+        ? document.querySelector(parent).appendChild(TrainFormationDiv)
+        : parent.appendChild(TrainFormationDiv)
+
+    return TrainFormationDiv;
+}
