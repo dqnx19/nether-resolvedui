@@ -67,28 +67,23 @@ export function create(options = {}) {
     const code = options.code;
     const parent = options.parent;
 
-    const element = document.createElement("div");
-    element.className = "copy-box";
-    id
-        ? element.dataset.id = id
-        : null
-    element.innerHTML = `
-        <div class="head">
-            <span class="language">${language ?? ""}</span>
-        </div>
-        <div class="body">
-            <div class="code">${code ?? ""}</div>
-        </div>
-    `;
+    const copyBoxDiv = document.createElement("div");
+    copyBoxDiv.className = "copy-box";
+    copyBoxDiv.dataset.id = id;
 
-    parent
-        ? typeof options.parent === "string"
-            ? document.querySelector(options.parent).appendChild(element)
-            : options.parent.appendChild(element)
-        : null
+    const copyBoxHead = document.createElement("div");
+    copyBoxHead.innerText = language;
+    copyBoxDiv.appendChild(copyBoxHead);
 
+    const copyBoxBody = document.createElement("div");
+    copyBoxBody.innerText = code;
+    copyBoxDiv.appendChild(copyBoxBody);
 
-    return element;
+    typeof parent === "string"
+        ? document.querySelector(parent).appendChild(copyBoxDiv)
+        : parent.appendChild(copyBoxDiv)
+
+    return copyBoxDiv;
 }
 
 export function changeLanguage(options = {}) {
