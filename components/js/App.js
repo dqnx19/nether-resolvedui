@@ -58,6 +58,7 @@ export function create(options = {}) {
     const theme = options.theme ?? "light";
     const language = options.language ?? "en";
     const font = options.font ?? "jetbrains-mono";
+    const title = options.title ?? "";
 
     if (!document.body) {
         const body = document.createElement("body");
@@ -69,6 +70,7 @@ export function create(options = {}) {
     body.dataset.theme = theme;
     body.dataset.language = language;
     body.dataset.font = font;
+    document.title = title;
 
     return body;
 }
@@ -97,6 +99,12 @@ export function setFont(options = {}) {
     if (document.body) {
         document.body.dataset.font = font;
     }
+}
+
+export function setTitle(options = {}) {
+    const title = options.title;
+
+    document.title = title;
 }
 
 export function parseMarkdown(options = {}) {
