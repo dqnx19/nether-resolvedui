@@ -55,3 +55,34 @@ export function useStyles() {
 }
     `)
 }
+
+export function create(options = {}) {
+    const parent = options.parent;
+    const id = options.id;
+    const items = options.items;
+
+    const groupedListDiv = document.createElement("div");
+    groupedListDiv.className = "grouped-list";
+    groupedListDiv.dataset.id = id;
+
+    items.forEach(item => {
+        const groupedListItem = document.createElement("div");
+        groupedListItem.className = "item";
+
+        const groupedListItemImage = document.createElement("img");
+        groupedListItemImage.src = item.img;
+        groupedListItem.appendChild(groupedListItemImage);
+
+        const groupedListItemText = document.createElement("p");
+        groupedListItemText.textContent = item.text;
+        groupedListItem.appendChild(groupedListItemText);
+
+        groupedListDiv.appendChild(groupedListItem);
+    });
+    
+    typeof parent === "string"
+        ? document.querySelector(parent).appendChild(groupedListDiv)
+        : parent.appendChild(groupedListDiv)
+
+    return groupedListDiv;
+};
