@@ -127,7 +127,10 @@ async function showComponents() {
             title: component,
             id: component,
             parent: "components",
-            innerHTML: App.parseMarkdown({ input: readme })
+            innerHTML: `
+                ${CopyBox.create({ language: "JavaScript", code: `import * as ${component} from "${window.location.origin}/components/js/${component}.js"` }).outerHTML}
+                ${App.parseMarkdown({ input: readme })}
+                `
         });
     }
 }
@@ -145,7 +148,7 @@ function showAbout() {
         parent: "main",
         content: "About"
     })
-    
+
     ContactCard.create({
         parent: "main",
         website: "web-ui.nether.click"
