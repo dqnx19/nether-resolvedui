@@ -31,6 +31,7 @@ export function create(options = {}) {
                 const text = document.createElement("input");
                 text.placeholder = input.placeholder;
                 text.type = input.hidecontent === true ? "password" : "text";
+                text.dataset.id = input.id;
 
                 formDiv.appendChild(text);
 
@@ -41,4 +42,13 @@ export function create(options = {}) {
     typeof parent === "string"
         ? document.querySelector(parent).appendChild(formDiv)
         : parent.appendChild(formDiv)
+}
+
+export function getInputValue(options = {}) {
+    const form = options.form;
+    const input = options.form;
+
+    const selector = document.querySelector(`form[data-id=${form}] [data-id=${input}]`);
+
+    return selector.value;
 }

@@ -11,9 +11,17 @@ Form.create({
     inputs: [
         {
             type: "text",
+            id: "",
             placeholder: "",
             hidecontent: ""
         }
     ]
+})
+```
+
+```javascript
+Form.getInputValue({
+    form: "",
+    input: ""
 })
 ```
