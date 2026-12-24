@@ -17,6 +17,7 @@ export function useStyles() {
     position: relative;
     overflow: hidden;
     transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: none;
 }
 
 button:not(header button, footer button):hover {
@@ -27,7 +28,6 @@ button:not(header button, footer button):hover {
 }
 
 button:not(header button, footer button):active {
-    transform: translateY(0) scale(0.97);
     box-shadow: none;
 }
 
