@@ -75,12 +75,6 @@ function showHome() {
         content: ""
     })
 
-    Headings.create({
-        level: 1,
-        content: "Welcome to Nether Web UI",
-        parent: "main",
-    });
-
     Cards.create({
         parent: "main",
         id: "links",
@@ -103,12 +97,6 @@ async function showComponents() {
     vorxel.setHTML({
         selector: "main",
         content: ""
-    })
-
-    Headings.create({
-        level: 1,
-        content: "Components",
-        parent: "main"
     })
 
     Tabs.create({
@@ -141,12 +129,6 @@ function showAbout() {
     vorxel.setHTML({
         selector: "main",
         content: ""
-    })
-
-    Headings.create({
-        level: 1,
-        parent: "main",
-        content: "About"
     })
 
     ContactCard.create({
