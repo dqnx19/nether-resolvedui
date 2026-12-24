@@ -53,6 +53,31 @@ export function create(options = {}) {
     CopyBoxLanguage.innerText = language;
     copyBoxDiv.appendChild(CopyBoxLanguage);
 
+    const CopyBoxCopyButton = document.createElement("button");
+    CopyBoxCopyButton.className = "copy-button";
+    CopyBoxCopyButton.innerText = "Copy";
+    document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".copy-button");
+
+        if (!button) return;
+
+        const copyBox = button.closest(".copy-box");
+        const code = copyBox.querySelector(".code").innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+
+            button.innerText = "Copied!";
+
+            setTimeout(() => {
+                button.innerText = "Copy";
+            }, 1500);
+        } catch (error) {
+            console.error("Clipboard error:", error);
+        }
+    });
+    copyBoxDiv.appendChild(CopyBoxCopyButton)
+
     const CopyBoxCode = document.createElement("div");
     CopyBoxCode.className = "code";
     CopyBoxCode.innerText = code
