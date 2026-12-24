@@ -24,26 +24,6 @@ export function useStyles() {
     color: #f0f0f0;
     font-size: 1rem;
 }
-
-.copy-box .lines {
-    padding: 20px;
-    font-size: 1rem;
-    color: var(--color);
-    line-height: 1.5;
-    white-space: pre-wrap;
-    font-weight: 100;
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-}
-
-.copy-box .lines .line-number {
-    border-right: 1px solid #776655;
-    padding-right: 10px;
-}
-
-.copy-box .lines .line-code {
-    padding-left: 10px;
-}
 `)
 }
 
@@ -63,8 +43,6 @@ export function create(options = {}) {
     const code = options.code;
     const parent = options.parent;
 
-    const lines = code.split("\n");
-
     const copyBoxDiv = document.createElement("div");
     copyBoxDiv.className = "copy-box";
     copyBoxDiv.dataset.id = id;
@@ -74,15 +52,10 @@ export function create(options = {}) {
     CopyBoxLanguage.innerText = language;
     copyBoxDiv.appendChild(CopyBoxLanguage);
 
-    const CopyBoxLines = document.createElement("div");
-    CopyBoxLines.className = "lines";
-    CopyBoxLines.innerHTML = lines.map((line, index) => {
-        return `
-            <div class="line-number">${index + 1}</div>
-            <div class="line-code">${line}</div>
-        `
-    }).join("");
-    copyBoxDiv.appendChild(CopyBoxLines);
+    const CopyBoxCode = document.createElement("div");
+    CopyBoxCode.className = "code";
+    CopyBoxCode.innerText = code
+    copyBoxDiv.appendChild(CopyBoxCode);
 
     if (parent) {
         typeof parent === "string"
@@ -104,13 +77,7 @@ export function changeCode(options = {}) {
     const id = options.id;
     const code = options.code;
 
-    const lines = code.split("\n");
-
     const box = document.querySelector(`.copy-box[data-id="${id}"] .body .code`);
 
-    box.innerHTML = lines.map((line, index) => {
-        return `
-            <div>${index + 1} ${line}</div>
-        `
-    }).join("");;
+    box.innerHTML = code
 }
