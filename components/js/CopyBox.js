@@ -8,11 +8,12 @@ export function useStyles() {
             flex-direction: column;
             overflow: hidden;
             border-radius: 10px;
-            background-color: var(--bg);
         }
 
         .copy-box * {
             padding: 20px;
+            background-color: var(--bg);
+            border: none
         }
 
         .copy-box:hover {
