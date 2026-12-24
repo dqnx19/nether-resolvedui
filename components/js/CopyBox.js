@@ -4,27 +4,28 @@ import { marked } from "../lib/marked.js";
 export function useStyles() {
     applyStyles(`
         .copy-box {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 10px;
-    background-color: var(--bg);
-    flex: 1;
-}
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: var(--bg);
+        }
 
-.copy-box:hover {
-    background-color: var(--bg-hover);
-}
+        .copy-box * {
+            padding: 20px;
+        }
 
-.copy-box .language {
-    display: flex;
-    align-items: center;
-    padding: 16px 40px;
-    font-weight: 600;
-    color: #f0f0f0;
-    font-size: 1rem;
-}
-`)
+        .copy-box:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .copy-box .language {
+            display: flex;
+            font-weight: 600;
+            color: #f0f0f0;
+            font-size: 1rem;
+        }
+    `)
 }
 
 export function setupMarkdown() {
