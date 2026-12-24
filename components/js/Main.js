@@ -17,12 +17,17 @@ export function useStyles() {
 
     box-sizing: border-box;
     background: var(--main-bg);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 main > * {
     overflow-y: auto;
 
     box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 /* Chrome, Edge, Safari */
