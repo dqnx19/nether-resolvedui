@@ -28,7 +28,7 @@ const maindb = await fetch("json/pages.json").then(r => r.json());
 App.create({
     language: "en",
     theme: "dark",
-    font: "fredoka"
+    font: "jetbrains-mono"
 })
 
 Header.create({
