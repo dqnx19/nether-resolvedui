@@ -8,6 +8,7 @@ import * as Main from "./components/js/Main.js"
 import * as Footer from "./components/js/Footer.js"
 import * as ContactCard from "./components/js/ContactCard.js"
 import * as CopyBox from "./components/js/CopyBox.js"
+import * as List from "./components/js/List.js"
 
 App.useStyles();
 Headings.useStyles();
@@ -18,6 +19,7 @@ Main.useStyles();
 Footer.useStyles();
 ContactCard.useStyles();
 CopyBox.useStyles();
+List.useStyles();
 
 CopyBox.setupMarkdown();
 
