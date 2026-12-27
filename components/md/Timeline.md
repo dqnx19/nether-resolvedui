@@ -1,14 +1,6 @@
-## API - useStyles
-```javascript
-Timeline.useStyles()
-```
-
-## API - Create
-
 ```JavaScript
-Timeline.create({
+const timeline = new Timeline({
     parent: "",
-    id: "",
     events: [
         {
             date: "",

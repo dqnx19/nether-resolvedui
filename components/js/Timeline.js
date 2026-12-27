@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .timeline {
     display: flex;
@@ -67,7 +67,7 @@ export function useStyles() {
 }
 
 /* content */
-.content {
+.description {
     flex: 1;
 
     color: rgba(255, 255, 255, 0.85);
@@ -98,7 +98,7 @@ export function useStyles() {
         color: rgba(0, 0, 0, 0.6);
     }
 
-    .content {
+    .description {
         color: rgba(0, 0, 0, 0.85);
     }
 
@@ -110,36 +110,38 @@ export function useStyles() {
 }`)
 }
 
-export function create(options = {}) {
-    const timeline = document.createElement("div");
-    timeline.className = "timeline";
+useStyles();
 
-    if (options.id) {
-        timeline.dataset.id = options.id;
-    }
+export class Timeline {
+    constructor(options = {}) {
+        this.parent = options.parent;
+        this.events = options.events;
 
-    if (options.events && Array.isArray(options.events)) {
-        options.events.forEach(event => {
+        this.timeline = document.createElement("div");
+        this.timeline.className = "timeline";
+
+        this.events.forEach(event => {
             const eventDiv = document.createElement("div");
 
             eventDiv.className = "event"
             eventDiv.innerHTML = `
-                    <div class="marker"></div>
-                    <div class="date">${event.date}</div>
-                    <div class="description">${event.description}</div>
-                `
+                <div class="marker"></div>
+                <div class="date">${event.date}</div>
+                <div class="description">${event.description}</div>
+            `
 
-            timeline.appendChild(eventDiv)
+            this.timeline.appendChild(eventDiv)
         });
-    }
 
-    if (options.parent) {
-        const parent = typeof options.parent === "string"
-            ? document.querySelector(options.parent)
-            : options.parent;
 
-        if (parent) {
-            parent.appendChild(timeline);
+        if (options.parent) {
+            const parent = typeof options.parent === "string"
+                ? document.querySelector(options.parent)
+                : options.parent;
+
+            if (parent) {
+                parent.appendChild(this.timeline);
+            }
         }
     }
 }
