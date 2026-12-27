@@ -40,43 +40,44 @@ export function useStyles() {
 }`)
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const objects = options.objects;
+useStyles();
 
-    const container = document.createElement("div");
-    container.dataset.id = id;
+export class Text {
+    constructor(options = {}) {
+        this.parent = options.parent;
+        this.objects = options.objects;
 
-    objects.forEach(object => {
-        switch (object.type) {
-            case "paragraph":
-                const paragraph = document.createElement("p");
-                paragraph.textContent = object.text;
-                container.appendChild(paragraph);
+        this.container = document.createElement("div");
+        this.container.className = "text";
 
-                break
+        this.objects.forEach(object => {
+            switch (object.type) {
+                case "paragraph":
+                    const paragraph = document.createElement("p");
+                    paragraph.textContent = object.text;
+                    this.container.appendChild(paragraph);
 
-            case "link":
-                const link = document.createElement("a");
-                link.textContent = object.text;
-                link.href = object.href;
-                container.appendChild(link);
+                    break
 
-                break
+                case "link":
+                    const link = document.createElement("a");
+                    link.textContent = object.text;
+                    link.href = object.href;
+                    this.container.appendChild(link);
 
-            case "image":
-                const img = document.createElement("img");
-                img.src = object.src;
-                container.appendChild(img);
+                    break
 
-                break
-        }
-    });
+                case "image":
+                    const img = document.createElement("img");
+                    img.src = object.src;
+                    this.container.appendChild(img);
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(container)
-        : parent.appendChild(container)
+                    break
+            }
+        });
 
-    return container;
+        typeof this.parent === "string"
+            ? document.querySelector(this.parent).appendChild(this.container)
+            : this.parent.appendChild(this.container)
+    }
 }

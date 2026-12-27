@@ -1,13 +1,6 @@
-## API - useStyles
 ```javascript
-Text.useStyles()
-```
-
-## API - Create
-```javascript
-Text.create({
+const text = new Text({
     parent: "",
-    id: "",
     objects: [
         {
             type: "paragraph",
