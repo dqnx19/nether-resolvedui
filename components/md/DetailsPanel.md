@@ -17,13 +17,3 @@ detailsPanel.create({
     ]
 })
 ```
-
-## API - addDetail
-
-```javascript
-detailsPanel.addDetail({
-    parent: "", // details panel id
-    image: "", // detail image
-    text: "" // detail text
-})
-```

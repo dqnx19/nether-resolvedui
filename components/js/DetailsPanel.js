@@ -80,24 +80,3 @@ export function create(options = {}) {
 
     return detailsPanel;
 }
-
-export function addDetail(options = {}) {
-    const parent = options.parent;
-    const image = options.image;
-    const text = options.text;
-
-    const detail = document.createElement("div");
-    detail.className = "detail";
-
-    const img = document.createElement("img");
-    img.src = image;
-    detail.appendChild(img);
-
-    const span = document.createElement("span");
-    span.textContent = text;
-    detail.appendChild(span);
-
-    document.querySelector(`.details-panel[data-id="${parent}"]`).appendChild(detail)
-
-    return detail;
-}
