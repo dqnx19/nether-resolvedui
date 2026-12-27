@@ -92,21 +92,3 @@ export function create(options = {}) {
 
     return copyBoxDiv;
 }
-
-export function changeLanguage(options = {}) {
-    const id = options.id;
-    const language = options.language;
-
-    const box = document.querySelector(`.copy-box[data-id="${id}"] .language`);
-
-    box.textContent = language;
-}
-
-export function changeCode(options = {}) {
-    const id = options.id;
-    const code = options.code;
-
-    const box = document.querySelector(`.copy-box[data-id="${id}"] .code`);
-
-    box.innerHTML = code
-}
