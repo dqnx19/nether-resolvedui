@@ -143,24 +143,3 @@ export function create(options = {}) {
         }
     }
 }
-
-export function addEvent(options = {}) {
-    const eventDiv = document.createElement("div");
-
-    eventDiv.className = "event"
-    eventDiv.innerHTML = `
-            <div class="marker"></div>
-            <div class="date">${options.date}</div>
-            <div class="description">${options.description}</div>
-        `
-
-    if (options.parent) {
-        const parent = document.querySelector(
-            `.timeline[data-id="${CSS.escape(options.parent)}"]`
-        );
-
-        if (parent) {
-            parent.appendChild(eventDiv);
-        }
-    }
-}

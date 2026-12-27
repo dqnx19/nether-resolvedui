@@ -17,13 +17,3 @@ Timeline.create({
     ]
 })
 ```
-
-## API - addEvent
-
-```JavaScript
-Timeline.addEvent({
-    parent: "",
-    date: "",
-    description: ""
-})
-```
