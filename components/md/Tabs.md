@@ -19,24 +19,3 @@ Tabs.create({
     ]
 })
 ```
-
-## API - addTab
-
-```javascript
-Tabs.addTab({
-    parent: "",
-    id: "",
-    image: "",
-    title: "",
-    innerHTML: ""
-})
-```
-
-## API - displayTab
-
-```javascript
-Tabs.displayTab({
-    tabs: "",
-    tab: ""
-})
-```
