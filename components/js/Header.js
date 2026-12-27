@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         header {
     top: 0;
@@ -37,21 +37,23 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    const logo = options.logo;
+useStyles();
 
-    const header = document.createElement("header");
-    if (logo) {
-        const container = document.createElement("div");
-        container.className = "logo";
-        header.appendChild(container);
+export class Header {
+    constructor(options = {}) {
+        this.logo = options.logo;
 
-        const image = document.createElement("img");
-        image.src = logo;
-        container.appendChild(image);
+        this.header = document.createElement("header");
+        if (this.logo) {
+            this.container = document.createElement("div");
+            this.container.className = "logo";
+            this.header.appendChild(this.container);
+
+            this.image = document.createElement("img");
+            this.image.src = this.logo;
+            this.container.appendChild(this.image);
+        }
+
+        document.body.appendChild(this.header);
     }
-
-    document.body.appendChild(header);
-
-    return header;
 }

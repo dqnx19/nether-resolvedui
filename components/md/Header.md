@@ -1,12 +1,7 @@
-## API - useStyles
-```javascript
-Header.useStyles()
-```
-
 ## API - create
 
 ```javascript
-Header.create({
+const header = new Header({
     logo: "",
 })
 ```
