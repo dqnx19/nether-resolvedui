@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         button:not(header button, footer button) {
     appearance: none;
@@ -47,28 +47,26 @@ button:not(header button, footer button):focus-visible {
     `)
 }
 
+useStyles();
 
-export function create(options = {}) {
-    const button = document.createElement("button");
+export class Button {
+    constructor(options = {}) {
+        this.button = document.createElement("button");
 
-    const id = options.id;
-    const text = options.text;
-    const onclick = options.onclick;
-    const parent = options.parent;
+        this.text = options.text;
+        this.onclick = options.onclick;
+        this.parent = options.parent;
 
-    if (id) {
-        button.dataset.id = id;
+        this.button.textContent = this.text ?? "";
+
+        if (typeof this.onclick === "function") {
+            this.button.addEventListener("click", this.onclick);
+        }
+
+        if (this.parent) {
+            typeof this.parent === "string"
+                ? document.querySelector(this.parent)?.appendChild(this.button)
+                : this.parent.appendChild(this.button);
+        }
     }
-
-    button.textContent = text
-
-    if (typeof onclick === "function") {
-        button.addEventListener("click", onclick);
-    }
-
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(button)
-        : parent.appendChild(button)
-
-    return button;
 }

@@ -1,12 +1,5 @@
-## API - useStyles
 ```javascript
-Button.useStyles()
-```
-
-## API - create
-
-```javascript
-Button.create({
+const button = new Button({
     id: "",
     text: "",
     onclick: () => {},
@@ -14,7 +7,6 @@ Button.create({
 })
 ```
 
-- `id`: Unique identifier used to reference and manipulate the button.
 - `text`: Text displayed inside the button.
 - `onclick`: JavaScript callback function executed when the button is clicked.
 - `parent`: Parent element to which the button will be appended. Accepts either a CSS selector string or a DOM element.
