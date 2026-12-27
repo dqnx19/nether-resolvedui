@@ -1,15 +1,7 @@
-## API useStyles
-```javascript
-Lists.useStyles()
-```
-
-## API - Create
 ```JavaScript
-Lists.create({
-    ordered: 
-    parent: 
-    class: 
-    id: 
-    items: []
+const list = new List({
+    ordered: "", // true or false
+    parent: "", // dom element or css selector
+    items: [] // list items
 })
 ```

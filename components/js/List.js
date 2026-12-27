@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         li {
     font-size: 16px;
@@ -9,35 +9,24 @@ export function useStyles() {
 }`)
 }
 
-export function create(options = {}) {
-    const list = document.createElement(options.ordered ? "ol" : "ul");
+useStyles();
 
-    if (options.parent) {
-        const parent = typeof options.parent === "string"
-            ? document.querySelector(options.parent)
-            : options.parent;
+export class List {
+    constructor(options = {}) {
+        this.parent = options.parent;
+        this.ordered = options.ordered;
+        this.items = options.items;
 
-        if (parent) {
-            parent.appendChild(list);
-        }
-    };
+        this.list = document.createElement(this.ordered ? "ol" : "ul")
 
-    if (options.class) {
-        list.classList.add(options.class);
-    };
-
-    if (options.id) {
-        list.id = options.id;
-    };
-
-    if (options.items) {
-        options.items.forEach(item => {
-            const li = document.createElement("li");
-
-            li.innerText = item;
-            list.appendChild(li);
+        this.items.forEach(item => {
+            const listItem = document.createElement("li");
+            listItem.textContent = item;
+            this.list.appendChild(listItem);
         });
-    }
 
-    return list;
+        typeof this.parent === "string"
+            ? document.querySelector(this.parent).appendChild(this.list)
+            : this.parent.appendChild(this.list)
+    }
 }
