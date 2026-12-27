@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         h1 {
     font-size: 30px;
@@ -32,17 +32,19 @@ h2 {
     `)
 }
 
-export function create(options = {}) {
-    const id = options.id;
-    const content = options.content;
+useStyles();
 
-    const heading = document.createElement(`h${options.level || 1}`);
-    heading.dataset.id = id || "";
-    heading.textContent = content || "";
+export class Heading {
+    constructor(options = {}) {
+        this.parent = options.parent;
+        this.level = options.level;
+        this.content = options.content;
 
-    typeof options.parent === "string"
-        ? document.querySelector(options.parent).appendChild(heading)
-        : options.parent.appendChild(heading)
+        this.heading = document.createElement(`h${this.level}`);
+        this.heading.textContent = this.content || "";
 
-    return heading;
+        typeof this.parent === "string"
+            ? document.querySelector(this.parent).appendChild(this.heading)
+            : this.parent.appendChild(this.heading)
+    }
 }
