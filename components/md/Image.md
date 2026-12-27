@@ -1,14 +1,5 @@
-## API - useStyles
 ```javascript
-Image.useStyles()
-```
-
-## API - create
-
-```javascript
-Image.create({
-    class: "",
-    id: "",
+const image = new Image({
     source: "",
     alt: "",
     width: "",

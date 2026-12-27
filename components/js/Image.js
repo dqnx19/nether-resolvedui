@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         img {
     border-radius: 20px;
@@ -8,22 +8,27 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    const image = document.createElement("img");
+useStyles();
 
-    image.className = options.class || "";
-    image.id = options.id || "";
-    image.src = options.source || "";
-    image.alt = options.alt || "";
-    image.width = options.width || "";
-    image.height = options.height || "";
-    image.title = options.title || "";
+export class Image {
+    constructor(options = {}) {
+        this.image = document.createElement("img");
 
-    if (typeof options.parent === "string") {
-        document.querySelector(options.parent)?.appendChild(image);
-    } else if (options.parent instanceof HTMLElement) {
-        options.parent.appendChild(image);
+        this.parent = options.parent;
+        this.source = options.source;
+        this.alt = options.alt;
+        this.width = options.width;
+        this.height = options.height;
+        this.title = options.title;
+
+        this.image.src = this.source;
+        this.image.alt = this.alt;
+        this.image.width = this.width;
+        this.image.height = this.height;
+        this.image.title = this.title;
+
+        typeof this.parent === "string"
+            ? document.querySelector(this.parent).appendChild(this.image)
+            : this.parent.appendChild(this.image);
     }
-
-    return image;
 }
