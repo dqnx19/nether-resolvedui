@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles";
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .icons img {
             width: 50px;
@@ -9,25 +9,25 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const icons = options.icons;
+useStyles();
 
-    const iconsDiv = document.createElement("div");
+export class Icons {
+    constructor(options = {}) {
+        this.parent = options.parent;
+        this.icons = options.icons;
 
-    iconsDiv.dataset.id = id;
+        const iconsDiv = document.createElement("div");
+        iconsDiv.className = "icons";
 
-    icons.forEach(icon => {
-        const iconImg = document.createElement("img");
+        this.icons.forEach(icon => {
+            const iconImg = document.createElement("img");
 
-        iconImg.src = icon.source;
-        iconsDiv.appendChild(iconImg);
-    });
+            iconImg.src = icon.source;
+            iconsDiv.appendChild(iconImg);
+        });
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(iconsDiv)
-        : parent.appendChild(iconsDiv)
-
-    return iconsDiv
+        typeof this.parent === "string"
+            ? document.querySelector(this.parent).appendChild(iconsDiv)
+            : this.parent.appendChild(iconsDiv)
+    }
 }
