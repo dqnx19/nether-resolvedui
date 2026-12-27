@@ -18,14 +18,3 @@ Cards.create({
     ]
 });
 ```
-
-## API – addCard
-
-```javascript
-Cards.addCard({
-    parent: "", // ID of the existing card container
-    onclick: "", // Click handler (function or JavaScript string)
-    image: "", // Image URL
-    heading: "" // Card heading
-});
-```

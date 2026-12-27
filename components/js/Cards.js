@@ -77,33 +77,3 @@ export function create(options) {
 
     return cardsContainer;
 }
-
-export function addCard(options) {
-    if (typeof options === "string") {
-        options = JSON.parse(options);
-    }
-
-    const parent = options.parent;
-    const onclick = options.onclick;
-    const image = options.image;
-    const heading = options.heading;
-
-    const cardDiv = document.createElement("div");
-    cardDiv.className = "card";
-
-    const img = document.createElement("img");
-    img.src = image;
-    cardDiv.appendChild(img);
-
-    const span = document.createElement("span");
-    span.textContent = heading;
-    cardDiv.appendChild(span);
-
-    typeof onclick === "string"
-        ? cardDiv.addEventListener("click", () => eval(onclick))
-        : cardDiv.addEventListener("click", onclick)
-
-    document.querySelector(`.cards[data-id="${parent}"]`).appendChild(cardDiv);
-
-    return cardDiv;
-}
