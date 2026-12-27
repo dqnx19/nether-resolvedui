@@ -61,14 +61,3 @@ export function create(options = {}) {
 
     return popupDiv;
 }
-
-export function close(options = {}) {
-    if (typeof options === "string") {
-        options = JSON.parse(options);
-    }
-
-    const id = options.id;
-
-    const popupDiv = document.querySelector(`.popup[data-id="${id}"]`);
-    popupDiv.style.display = "none";
-}

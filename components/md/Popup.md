@@ -11,10 +11,3 @@ Popup.create({
     addCloseButton: "" // adds button to close popup
 })
 ```
-
-## API - Close
-```javascript
-Popup.close({
-    id: "" // popup id
-});
-```
