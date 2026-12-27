@@ -243,16 +243,3 @@ export function create(options = {}) {
 
     return wrapper;
 }
-
-export function toggle(options = {}) {
-    const appDrawer = typeof options.selector === "string"
-        ? document.querySelector(options.selector)
-        : options.selector;
-
-    if (!appDrawer) {
-        console.log("App drawer not found");
-        return;
-    }
-
-    appDrawer.classList.toggle("open");
-}

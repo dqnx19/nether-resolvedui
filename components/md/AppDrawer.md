@@ -17,11 +17,3 @@ appDrawer.create({
     ]
 });
 ```
-
-## API - Toggle
-
-```javascript
-toggle({
-    selector: ".app-drawer"
-});
-```
