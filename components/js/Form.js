@@ -43,12 +43,3 @@ export function create(options = {}) {
         ? document.querySelector(parent).appendChild(formDiv)
         : parent.appendChild(formDiv)
 }
-
-export function getInputValue(options = {}) {
-    const form = options.form;
-    const input = options.form;
-
-    const selector = document.querySelector(`form[data-id=${form}] [data-id=${input}]`);
-
-    return selector.value;
-}

@@ -18,11 +18,3 @@ Form.create({
     ]
 })
 ```
-
-## API - getInputValue
-```javascript
-Form.getInputValue({
-    form: "",
-    input: ""
-})
-```
