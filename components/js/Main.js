@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         main {
         position: fixed;
@@ -66,9 +66,15 @@ main {
     `)
 }
 
-export function create() {
-    const main = document.createElement("main");
-    document.body.appendChild(main);
+useStyles();
 
-    return main;
+export class Main {
+    constructor() {
+        this.main = document.body.querySelector("main");
+
+        if (!this.main) {
+            this.main = document.createElement("main");
+            document.body.appendChild(this.main);
+        }
+    }
 }
