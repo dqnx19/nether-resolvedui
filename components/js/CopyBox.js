@@ -1,7 +1,7 @@
 import { applyStyles } from "../internal/applyStyles.js"
 import { marked } from "../lib/marked.js";
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .copy-box {
             display: flex;
@@ -29,66 +29,69 @@ export function useStyles() {
     `)
 }
 
+useStyles();
+
 export function setupMarkdown() {
     marked.use({
         renderer: {
             code({ text, lang }) {
-                return create({ language: lang, code: text }).outerHTML
+                const copyBox = new CopyBox({ language: lang, code: text })
+                return copyBox.copyBoxDiv.outerHTML
             }
         }
     });
 }
 
-export function create(options = {}) {
-    const id = options.id;
-    const language = options.language;
-    const code = options.code;
-    const parent = options.parent;
+setupMarkdown();
 
-    const copyBoxDiv = document.createElement("div");
-    copyBoxDiv.className = "copy-box";
-    copyBoxDiv.dataset.id = id;
+export class CopyBox {
+    constructor(options = {}) {
+        this.language = options.language;
+        this.code = options.code;
+        this.parent = options.parent;
 
-    const CopyBoxLanguage = document.createElement("div");
-    CopyBoxLanguage.className = "language";
-    CopyBoxLanguage.innerText = language;
-    copyBoxDiv.appendChild(CopyBoxLanguage);
+        this.copyBoxDiv = document.createElement("div");
+        this.copyBoxDiv.className = "copy-box";
 
-    const CopyBoxCopyButton = document.createElement("button");
-    CopyBoxCopyButton.className = "copy-button";
-    CopyBoxCopyButton.innerText = "Copy";
-    document.addEventListener("click", async (event) => {
-        const button = event.target.closest(".copy-button");
+        const CopyBoxLanguage = document.createElement("div");
+        CopyBoxLanguage.className = "language";
+        CopyBoxLanguage.innerText = this.language;
+        this.copyBoxDiv.appendChild(CopyBoxLanguage);
 
-        if (!button) return;
+        const CopyBoxCopyButton = document.createElement("button");
+        CopyBoxCopyButton.className = "copy-button";
+        CopyBoxCopyButton.innerText = "Copy";
+        document.addEventListener("click", async (event) => {
+            const button = event.target.closest(".copy-button");
 
-        const copyBox = button.closest(".copy-box");
-        const code = copyBox.querySelector(".code").innerText;
+            if (!button) return;
 
-        try {
-            await navigator.clipboard.writeText(code);
+            const copyBox = button.closest(".copy-box");
+            const code = copyBox.querySelector(".code").innerText;
 
-            button.innerText = "Copied!";
+            try {
+                await navigator.clipboard.writeText(code);
 
-            setTimeout(() => {
-                button.innerText = "Copy";
-            }, 1500);
-        } catch (error) {
-            console.error("Clipboard error:", error);
+                button.innerText = "Copied!";
+
+                setTimeout(() => {
+                    button.innerText = "Copy";
+                }, 1500);
+            } catch (error) {
+                console.error("Clipboard error:", error);
+            }
+        });
+        this.copyBoxDiv.appendChild(CopyBoxCopyButton)
+
+        const CopyBoxCode = document.createElement("div");
+        CopyBoxCode.className = "code";
+        CopyBoxCode.innerText = this.code
+        this.copyBoxDiv.appendChild(CopyBoxCode);
+
+        if (this.parent) {
+            typeof this.parent === "string"
+                ? document.querySelector(this.parent).appendChild(this.copyBoxDiv)
+                : this.parent.appendChild(this.copyBoxDiv);
         }
-    });
-    copyBoxDiv.appendChild(CopyBoxCopyButton)
-
-    const CopyBoxCode = document.createElement("div");
-    CopyBoxCode.className = "code";
-    CopyBoxCode.innerText = code
-    copyBoxDiv.appendChild(CopyBoxCode);
-
-    if (parent) {
-        typeof parent === "string"
-            ? document.querySelector(parent).appendChild(copyBoxDiv)
-            : parent.appendChild(copyBoxDiv)
     }
-
-    return copyBoxDiv;
 }

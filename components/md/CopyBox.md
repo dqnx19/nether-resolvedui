@@ -1,18 +1,6 @@
-## API - useStyles
 ```javascript
-copyBox.useStyles();
-```
-
-## API - setupMarkdown
-```javascript
-CopyBox.setupMarkdown();
-```
-
-## API - Create
-```javascript
-copyBox.create({
+const copyBox = new CopyBox({
     parent: "",
-    id: "",
     language: "",
     code: "",
 });
