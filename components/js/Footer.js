@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         footer {
     position: fixed;
@@ -46,25 +46,27 @@ footer .screen:hover {
     `);
 }
 
-export function create(options = {}) {
-    const footer = document.createElement("footer");
+useStyles();
 
-    (options.screens ?? []).forEach(screen => {
-        const screenButton = document.createElement("button");
-        screenButton.className = "screen";
-        
-        const image = document.createElement("img");
-        image.src = screen.image;
-        screenButton.appendChild(image);
+export class Footer {
+    constructor(options = {}) {
+        const footer = document.createElement("footer");
 
-        typeof screen.onclick === "function"
-            ? screenButton.addEventListener("click", () => { screen.onclick() })
-            : screenButton.addEventListener("click", () => { eval(screen.onclick )})
+        (options.screens ?? []).forEach(screen => {
+            const screenButton = document.createElement("button");
+            screenButton.className = "screen";
 
-        footer.appendChild(screenButton)
-    });
+            const image = document.createElement("img");
+            image.src = screen.image;
+            screenButton.appendChild(image);
 
-    document.body.appendChild(footer);
+            if (typeof screen.onclick === "function") {
+                screenButton.addEventListener("click", () => { screen.onclick() })
+            }
+            
+            footer.appendChild(screenButton)
+        });
 
-    return footer;
+        document.body.appendChild(footer);
+    }
 }
