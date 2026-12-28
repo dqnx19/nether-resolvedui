@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .popup {
     position: fixed;
@@ -32,32 +32,32 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    if (typeof options === "string") {
-        options = JSON.parse(options);
+useStyles();
+
+export class Popup {
+    constructor(options = {}) {
+        if (typeof options === "string") {
+            options = JSON.parse(options);
+        }
+
+        const innerHTML = options.innerHTML;
+        const addCloseButton = options.addCloseButton;
+
+        const popupDiv = document.createElement("div");
+        popupDiv.className = "popup";
+        popupDiv.innerHTML = innerHTML;
+
+        if (addCloseButton === true) {
+            const button = document.createElement("button");
+            button.className = "close-button";
+            button.innerText = "Close";
+            button.addEventListener("click", () => {
+                popupDiv.style.display = "none";
+            })
+
+            popupDiv.appendChild(button);
+        }
+
+        document.body.appendChild(popupDiv);
     }
-
-    const id = options.id;
-    const innerHTML = options.innerHTML;
-    const addCloseButton = options.addCloseButton;
-
-    const popupDiv = document.createElement("div");
-    popupDiv.className = "popup";
-    popupDiv.dataset.id = id;
-    popupDiv.innerHTML = innerHTML;
-
-    if (addCloseButton === true) {
-        const button = document.createElement("button");
-        button.className = "close-button";
-        button.innerText = "Close";
-        button.addEventListener("click", () => {
-            popupDiv.style.display = "none";
-        })
-
-        popupDiv.appendChild(button);
-    }
-
-    document.body.appendChild(popupDiv);
-
-    return popupDiv;
 }
