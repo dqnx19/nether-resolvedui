@@ -1,11 +1,5 @@
-## API - useStyles
 ```javascript
-paymentCard.useStyles()
-```
-
-## API - create
-```javascript
-paymentCard.create({
+const paymentCard = new PaymentCard({
     cardNumber: "",
     cvc: "",
     validUntil: "",
