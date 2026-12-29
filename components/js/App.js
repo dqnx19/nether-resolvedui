@@ -1,7 +1,7 @@
 import { applyStyles } from "../internal/applyStyles.js"
 import { marked } from "../lib/marked.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
@@ -54,62 +54,64 @@ body {
 `)
 }
 
-export function create(options = {}) {
-    const theme = options.theme ?? "light";
-    const language = options.language ?? "en";
-    const font = options.font ?? "jetbrains-mono";
-    const title = options.title ?? "";
+useStyles();
 
-    if (!document.body) {
-        const body = document.createElement("body");
-        document.documentElement.appendChild(body);
+export class App {
+    constructor(options = {}) {
+        const theme = options.theme ?? "light";
+        const language = options.language ?? "en";
+        const font = options.font ?? "jetbrains-mono";
+        const title = options.title ?? "";
+
+        if (!document.body) {
+            const body = document.createElement("body");
+            document.documentElement.appendChild(body);
+        }
+
+        const body = document.body;
+
+        body.dataset.theme = theme;
+        body.dataset.language = language;
+        body.dataset.font = font;
+        document.title = title;
     }
 
-    const body = document.body;
-
-    body.dataset.theme = theme;
-    body.dataset.language = language;
-    body.dataset.font = font;
-    document.title = title;
-
-    return body;
-}
-
-export function getAppRoot() {
-    return document.body;
-}
-
-export function setTheme(options = {}) {
-    const theme = options.theme ?? "light";
-
-    const body = document.body;
-    if (body) body.dataset.theme = theme;
-}
-
-export function setLanguage(options = {}) {
-    const language = options.language;
-
-    const body = document.body;
-    if (body) body.dataset.language = language;
-}
-
-export function setFont(options = {}) {
-    const font = options.font ?? "jetbrains-mono";
-
-    if (document.body) {
-        document.body.dataset.font = font;
+    getAppRoot() {
+        return document.body;
     }
-}
 
-export function setTitle(options = {}) {
-    const title = options.title;
+    setTheme(options = {}) {
+        const theme = options.theme ?? "light";
 
-    document.title = title;
-}
+        const body = document.body;
+        if (body) body.dataset.theme = theme;
+    }
 
-export function parseMarkdown(options = {}) {
-    const input = options.input;
+    setLanguage(options = {}) {
+        const language = options.language;
 
-    const output = marked.parse(input);
-    return output;
+        const body = document.body;
+        if (body) body.dataset.language = language;
+    }
+
+    setFont(options = {}) {
+        const font = options.font ?? "jetbrains-mono";
+
+        if (document.body) {
+            document.body.dataset.font = font;
+        }
+    }
+
+    setTitle(options = {}) {
+        const title = options.title;
+
+        document.title = title;
+    }
+
+    parseMarkdown(options = {}) {
+        const input = options.input;
+
+        const output = marked.parse(input);
+        return output;
+    }
 }

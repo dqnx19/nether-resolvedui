@@ -1,12 +1,5 @@
-## API - useStyles
 ```javascript
-appDrawer.useStyles();
-```
-
-## API - create
-
-```javascript
-app.create({
+const app = new App({
     theme: "", // application theme
     language: "", // application language
     font: "", // app font
@@ -14,12 +7,9 @@ app.create({
 })
 ```
 
-## API - getAppRoot
 ```javascript
 app.getAppRoot();
 ```
-
-## API - setTheme
 
 ```javascript
 app.setTheme({
@@ -27,31 +17,26 @@ app.setTheme({
 })
 ```
 
-## API - setLanguage
-
 ```javascript
 app.setLanguage({
     language: "" // new application language
 })
 ```
 
-## API - setFont
 ```javascript
-App.setFont({
+app.setFont({
     font: "" // app font
 })
 ```
 
-## API - setTitle
 ```javascript
-App.setTitle({
+app.setTitle({
     title: ""
 })
 ```
 
-## API - parseMarkdown
 ```javascript
-App.parseMarkdown({
+app.parseMarkdown({
     input: "" // markdown
 })
 ```
