@@ -1,4 +1,5 @@
-## API - useStyles
 ```javascript
-paymentTerminal.useStyles();
+const paymentTerminal = new PaymentTerminal({
+    parent: ""
+})
 ```

@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .terminal {
     display: flex;
@@ -37,6 +37,7 @@ export function useStyles() {
 
 /* Buttons layout */
 .terminal .number-buttons,
+.terminal .other-buttons,
 .terminal .action-buttons {
     display: grid;
     gap: 8px;
@@ -70,17 +71,74 @@ export function useStyles() {
 /* Special buttons */
 .terminal .action-buttons button:nth-child(1) {
     background: #ff0000;
-    /* potvrdit */
 }
 
 .terminal .action-buttons button:nth-child(2) {
     background: #cfd300;
-    /* zrušit */
 }
 
 .terminal .action-buttons button:nth-child(3) {
     background: #00ff00;
-    /* smazat */
 }
     `)
+}
+
+useStyles();
+
+export class PaymentTerminal {
+    constructor(options = {}) {
+        const element = document.createElement("div");
+        element.className = "terminal";
+
+        const display = document.createElement("div");
+        display.className = "display";
+        element.appendChild(display);
+
+        const numberButtons = document.createElement("div");
+        numberButtons.className = "number-buttons";
+        element.appendChild(numberButtons);
+
+        for (let i = 1; i < 10; i++) {
+            const button = document.createElement("button");
+            button.innerText = i;
+            numberButtons.appendChild(button);
+        }
+
+        const otherButtons = document.createElement("div");
+        otherButtons.className = "other-buttons";
+        element.appendChild(otherButtons);
+
+        const dotButton = document.createElement("button");
+        dotButton.className = "dot-button";
+        dotButton.innerText = ".";
+        otherButtons.appendChild(dotButton);
+
+        const zeroButton = document.createElement("button");
+        zeroButton.innerText = "0";
+        otherButtons.appendChild(zeroButton);
+
+        const removeButton = document.createElement("button");
+        removeButton.innerText = "⌫";
+        otherButtons.appendChild(removeButton);
+
+        const actionButtons = document.createElement("div");
+        actionButtons.className = "action-buttons";
+        element.appendChild(actionButtons);
+
+        const cancelButton = document.createElement("button");
+        cancelButton.innerText = "CANCEL";
+        actionButtons.appendChild(cancelButton);
+
+        const clearButton = document.createElement("button");
+        clearButton.innerText = "CLEAR";
+        actionButtons.appendChild(clearButton);
+
+        const okButton = document.createElement("button");
+        okButton.innerText = "OK";
+        actionButtons.appendChild(okButton);
+
+        typeof options.parent === "string"
+            ? document.querySelector(options.parent).appendChild(element)
+            : options.parent.appendChild(element)
+    }
 }
