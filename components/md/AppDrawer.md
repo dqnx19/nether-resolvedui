@@ -1,13 +1,6 @@
-## API - useStyles
 ```javascript
-appDrawer.useStyles();
-```
-
-## API - Create
-
-```javascript
-appDrawer.create({
-    parent: "body",
+const appDrawer = new AppDrawer({
+    parent: "",
     apps: [
         {
             name: "",

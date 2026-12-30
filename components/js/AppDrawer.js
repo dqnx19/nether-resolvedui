@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         :root {
     --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -198,15 +198,18 @@ header {
 }`)
 }
 
-export function create(options = {}) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "app-drawer-wrapper";
+useStyles();
 
-    const toggleButton = document.createElement("button");
-    toggleButton.className = "app-drawer-button";
-    toggleButton.type = "button";
+export class AppDrawer {
+    constructor(options = {}) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "app-drawer-wrapper";
 
-    toggleButton.innerHTML = `
+        const toggleButton = document.createElement("button");
+        toggleButton.className = "app-drawer-button";
+        toggleButton.type = "button";
+
+        toggleButton.innerHTML = `
         <div class="dots">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
@@ -214,32 +217,31 @@ export function create(options = {}) {
         </div>
     `;
 
-    const appDrawer = document.createElement("div");
-    appDrawer.className = "app-drawer";
+        const appDrawer = document.createElement("div");
+        appDrawer.className = "app-drawer";
 
-    (options.apps ?? []).forEach(app => {
-        const appButton = document.createElement("a");
+        (options.apps ?? []).forEach(app => {
+            const appButton = document.createElement("a");
 
-        appButton.href = app.link;
-        appButton.innerHTML = `
+            appButton.href = app.link;
+            appButton.innerHTML = `
             <img src="${app.icon}" alt="${app.name} icon">
             <span>${app.name}</span>
         `;
 
-        appDrawer.appendChild(appButton);
-    });
+            appDrawer.appendChild(appButton);
+        });
 
-    toggleButton.addEventListener("click", () => {
-        toggle({ selector: appDrawer });
-    });
+        toggleButton.addEventListener("click", () => {
+            appDrawer.classList.toggle("open");
+        });
 
-    wrapper.append(toggleButton, appDrawer);
+        wrapper.append(toggleButton, appDrawer);
 
-    const parent = typeof options.parent === "string"
-        ? document.querySelector(options.parent)
-        : options.parent ?? document.body;
+        const parent = typeof options.parent === "string"
+            ? document.querySelector(options.parent)
+            : options.parent ?? document.body;
 
-    parent?.appendChild(wrapper);
-
-    return wrapper;
+        parent?.appendChild(wrapper);
+    }
 }
