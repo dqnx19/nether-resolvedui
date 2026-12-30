@@ -1,14 +1,6 @@
-## API - useStyles
 ```javascript
-detailsPanel.useStyles();
-```
-
-## API - create
-
-```javascript
-detailsPanel.create({
+const detailsPanel = new DetailsPanel({
     parent: "", // HTML element
-    id: "", // id 
     details: [
         {
             image: "", // detail image

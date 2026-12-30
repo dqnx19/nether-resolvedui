@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .details-panel {
     background-color: var(--background-color);
@@ -44,39 +44,36 @@ export function useStyles() {
 }`)
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const details = options.details;
+useStyles();
 
-    const detailsPanel = document.createElement("div");
-    detailsPanel.className = "details-panel";
+export class DetailsPanel {
+    constructor(options = {}) {
+        const parent = options.parent;
+        const details = options.details;
 
-    id
-        ? detailsPanel.dataset.id = id
-        : null
+        const detailsPanel = document.createElement("div");
+        detailsPanel.className = "details-panel";
 
-    if (details) {
-        details.forEach(detailSrc => {
-            const detail = document.createElement("div");
-            detail.className = "detail";
-            detailsPanel.appendChild(detail);
+        if (details) {
+            details.forEach(detailSrc => {
+                const detail = document.createElement("div");
+                detail.className = "detail";
+                detailsPanel.appendChild(detail);
 
-            const image = document.createElement("img");
-            image.src = detailSrc.image;
-            detail.appendChild(image);
+                const image = document.createElement("img");
+                image.src = detailSrc.image;
+                detail.appendChild(image);
 
-            const text = document.createElement("span");
-            text.textContent = detailSrc.text;
-            detail.appendChild(text);
-        });
-    };
+                const text = document.createElement("span");
+                text.textContent = detailSrc.text;
+                detail.appendChild(text);
+            });
+        };
 
-    if (parent) {
-        typeof parent === "string"
-            ? document.querySelector(parent).appendChild(detailsPanel)
-            : parent.appendChild(detailsPanel)
+        if (parent) {
+            typeof parent === "string"
+                ? document.querySelector(parent).appendChild(detailsPanel)
+                : parent.appendChild(detailsPanel)
+        }
     }
-
-    return detailsPanel;
 }
