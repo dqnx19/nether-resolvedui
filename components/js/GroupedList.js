@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .grouped-list {
     all: unset;
@@ -56,33 +56,33 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const items = options.items;
+useStyles();
 
-    const groupedListDiv = document.createElement("div");
-    groupedListDiv.className = "grouped-list";
-    groupedListDiv.dataset.id = id;
+export class GroupedList {
+    constructor(options = {}) {
+        const parent = options.parent;
+        const items = options.items;
 
-    items.forEach(item => {
-        const groupedListItem = document.createElement("div");
-        groupedListItem.className = "item";
+        const groupedListDiv = document.createElement("div");
+        groupedListDiv.className = "grouped-list";
 
-        const groupedListItemImage = document.createElement("img");
-        groupedListItemImage.src = item.img;
-        groupedListItem.appendChild(groupedListItemImage);
+        items.forEach(item => {
+            const groupedListItem = document.createElement("div");
+            groupedListItem.className = "item";
 
-        const groupedListItemText = document.createElement("p");
-        groupedListItemText.textContent = item.text;
-        groupedListItem.appendChild(groupedListItemText);
+            const groupedListItemImage = document.createElement("img");
+            groupedListItemImage.src = item.img;
+            groupedListItem.appendChild(groupedListItemImage);
 
-        groupedListDiv.appendChild(groupedListItem);
-    });
-    
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(groupedListDiv)
-        : parent.appendChild(groupedListDiv)
+            const groupedListItemText = document.createElement("p");
+            groupedListItemText.textContent = item.text;
+            groupedListItem.appendChild(groupedListItemText);
 
-    return groupedListDiv;
-};
+            groupedListDiv.appendChild(groupedListItem);
+        });
+
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(groupedListDiv)
+            : parent.appendChild(groupedListDiv)
+    };
+}

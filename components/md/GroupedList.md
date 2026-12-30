@@ -1,18 +1,11 @@
-## API - useStyles
 ```javascript
-GroupedList.useStyles();
-```
-
-## API - create
-```javascript
-GroupedList.create({
+const groupedList = new GroupedList({
     parent: "",
-    id: "",
     items: [
         {
             img: "",
             text: ""
         }
     ]
-})
+});
 ```
