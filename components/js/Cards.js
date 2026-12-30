@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .cards {
     all: unset;
@@ -39,41 +39,40 @@ export function useStyles() {
     `)
 }
 
-export function create(options) {
-    if (typeof options === "string") {
-        options = JSON.parse(options)
+useStyles();
+
+export class Cards {
+    constructor(options) {
+        if (typeof options === "string") {
+            options = JSON.parse(options)
+        }
+
+        const parent = options.parent;
+        const cards = options.cards;
+
+        const cardsContainer = document.createElement("div");
+        cardsContainer.className = "cards";
+
+        cards.forEach(card => {
+            const cardDiv = document.createElement("div");
+            cardDiv.className = "card";
+
+            const img = document.createElement("img");
+            img.src = card.image
+            cardDiv.appendChild(img);
+
+            const span = document.createElement("span");
+            span.textContent = card.heading
+            cardDiv.appendChild(span);
+
+            if (typeof card.onclick === "function") {
+                cardDiv.addEventListener("click", card.onclick);
+            }
+            cardsContainer.appendChild(cardDiv);
+        });
+
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(cardsContainer)
+            : parent.appendChild(cardsContainer)
     }
-
-    const parent = options.parent;
-    const id = options.id;
-    const cards = options.cards;
-
-    const cardsContainer = document.createElement("div");
-    cardsContainer.className = "cards";
-    cardsContainer.dataset.id = id;
-
-    cards.forEach(card => {
-        const cardDiv = document.createElement("div");
-        cardDiv.className = "card";
-
-        const img = document.createElement("img");
-        img.src = card.image
-        cardDiv.appendChild(img);
-
-        const span = document.createElement("span");
-        span.textContent = card.heading
-        cardDiv.appendChild(span);
-
-        typeof card.onclick === "string"
-            ? cardDiv.addEventListener("click", () => eval(card.onclick))
-            : cardDiv.addEventListener("click", card.onclick)
-
-        cardsContainer.appendChild(cardDiv);
-    });
-
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(cardsContainer)
-        : parent.appendChild(cardsContainer)
-
-    return cardsContainer;
 }

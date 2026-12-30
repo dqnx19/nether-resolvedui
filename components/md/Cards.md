@@ -1,17 +1,9 @@
-## API - useStyles
 ```javascript
-Cards.useStyles()
-```
-
-## API – create
-
-```javascript
-Cards.create({
+const cards = new Cards({
     parent: "", // Parent HTML element or CSS selector
-    id: "", // Unique ID for identifying the card container
     cards: [
         {
-            onclick: "", // Click handler (function or JavaScript string)
+            onclick: () => {}, // Click handler (function)
             image: "", // Image URL
             heading: "" // Card heading
         }
