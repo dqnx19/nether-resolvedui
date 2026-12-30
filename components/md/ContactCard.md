@@ -1,15 +1,6 @@
-## API - useStyles
-
 ```javascript
-contactCard.useStyles();
-```
-
-## API - create
-
-```javascript
-contactCard.create({
+const contactCard = new ContactCard({
     parent: "",
-    id: "",
     name: "",
     website: "",
     email: "",
