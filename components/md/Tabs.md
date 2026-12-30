@@ -1,17 +1,8 @@
-## API - useStyles
 ```javascript
-Tabs.useStyles()
-```
-
-## API - create
-
-```javascript
-Tabs.create({
+const tabs = new Tabs({
     parent: "",
-    id: "",
     tabs: [
         {
-            id: "",
             image: "",
             title: "",
             innerHTML: ""

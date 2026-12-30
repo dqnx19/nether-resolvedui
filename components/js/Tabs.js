@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .tabs {
     display: flex;
@@ -86,69 +86,67 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    if (typeof options === "string") {
-        options = JSON.parse(options);
-    }
+useStyles();
 
-    const parent = options.parent;
-    const id = options.id;
-    const tabs = options.tabs;
+export class Tabs {
+    constructor(options = {}) {
+        if (typeof options === "string") {
+            options = JSON.parse(options);
+        }
 
-    const tabsDiv = document.createElement("div");
-    tabsDiv.className = "tabs";
-    tabsDiv.dataset.id = id;
+        const parent = options.parent;
+        const tabs = options.tabs;
 
-    const buttonsDiv = document.createElement("div");
-    buttonsDiv.className = "buttons";
-    tabsDiv.appendChild(buttonsDiv);
+        const tabsDiv = document.createElement("div");
+        tabsDiv.className = "tabs";
 
-    const contentsDiv = document.createElement("div");
-    contentsDiv.className = "contents";
-    tabsDiv.appendChild(contentsDiv);
+        const buttonsDiv = document.createElement("div");
+        buttonsDiv.className = "buttons";
+        tabsDiv.appendChild(buttonsDiv);
 
-    tabs.forEach(tab => {
-        const button = document.createElement("button");
-        button.className = "button";
-        button.dataset.id = tab.id;
+        const contentsDiv = document.createElement("div");
+        contentsDiv.className = "contents";
+        tabsDiv.appendChild(contentsDiv);
 
-        button.addEventListener("click", () => {
-            buttonsDiv.querySelectorAll(".button").forEach(btn => {
-                btn.classList.remove("active");
+        tabs.forEach(tab => {
+            const button = document.createElement("button");
+            button.className = "button";
+
+            button.addEventListener("click", () => {
+                buttonsDiv.querySelectorAll(".button").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                contentsDiv.querySelectorAll(".content").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+                content.classList.add("active");
             });
 
-            contentsDiv.querySelectorAll(".content").forEach(item => {
-                item.classList.remove("active");
-            });
+            const buttonImage = document.createElement("img");
+            buttonImage.src = tab.image;
+            button.appendChild(buttonImage);
 
-            button.classList.add("active");
-            content.classList.add("active");
+            const buttonTitle = document.createElement("span");
+            buttonTitle.textContent = tab.title;
+            button.appendChild(buttonTitle);
+
+            buttonsDiv.appendChild(button);
+
+
+            const content = document.createElement("div");
+            content.className = "content";
+            content.innerHTML = tab.innerHTML;
+
+            contentsDiv.appendChild(content);
         });
 
-        const buttonImage = document.createElement("img");
-        buttonImage.src = tab.image;
-        button.appendChild(buttonImage);
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(tabsDiv)
+            : parent.appendChild(tabsDiv)
 
-        const buttonTitle = document.createElement("span");
-        buttonTitle.textContent = tab.title;
-        button.appendChild(buttonTitle);
-
-        buttonsDiv.appendChild(button);
-
-
-        const content = document.createElement("div");
-        content.className = "content";
-        content.dataset.id = tab.id;
-        content.innerHTML = tab.innerHTML;
-
-        contentsDiv.appendChild(content);
-    });
-
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(tabsDiv)
-        : parent.appendChild(tabsDiv)
-
-    buttonsDiv.querySelector(".button")?.click();
-
-    return tabsDiv;
+        buttonsDiv.querySelector(".button")?.click();
+    }
 }
