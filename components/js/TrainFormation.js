@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .train-formation {
     display: flex;
@@ -36,28 +36,28 @@ export function useStyles() {
     `)
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const objects = options.objects;
+useStyles();
 
-    const TrainFormationDiv = document.createElement("div");
-    
-    TrainFormationDiv.dataset.id = id;
+export class TrainFormation {
+    constructor(options = {}) {
+        const parent = options.parent;
+        const objects = options.objects;
 
-    objects.forEach(object => {
-        const TrainFormationObject = document.createElement("div");
+        const TrainFormationDiv = document.createElement("div");
 
-        if (["locomotive", "unit-left", "unit-right"].includes(object.type)) {
-            TrainFormationObject.className = object.type
-        }
+        objects.forEach(object => {
+            const TrainFormationObject = document.createElement("div");
 
-        TrainFormationDiv.appendChild(TrainFormationObject);
-    });
+            if (["locomotive", "unit-left", "unit-right"].includes(object.type)) {
+                TrainFormationObject.className = object.type
+            }
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(TrainFormationDiv)
-        : parent.appendChild(TrainFormationDiv)
+            TrainFormationDiv.appendChild(TrainFormationObject);
+        });
 
-    return TrainFormationDiv;
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(TrainFormationDiv)
+            : parent.appendChild(TrainFormationDiv)
+
+    }
 }
