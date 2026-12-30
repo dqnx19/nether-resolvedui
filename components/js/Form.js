@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         form {
             display: flex;
@@ -17,29 +17,30 @@ export function useStyles() {
     `);
 }
 
-export function create(options = {}) {
-    const parent = options.parent;
-    const id = options.id;
-    const inputs = options.inputs;
+useStyles();
 
-    const formDiv = document.createElement("form");
-    formDiv.dataset.id = id;
+export class Form {
+    constructor(options = {}) {
+        const parent = options.parent;
+        const inputs = options.inputs;
 
-    inputs.forEach(input => {
-        switch (input.type) {
-            case "text":
-                const text = document.createElement("input");
-                text.placeholder = input.placeholder;
-                text.type = input.hidecontent === true ? "password" : "text";
-                text.dataset.id = input.id;
+        const formDiv = document.createElement("form");
 
-                formDiv.appendChild(text);
+        inputs.forEach(input => {
+            switch (input.type) {
+                case "text":
+                    const text = document.createElement("input");
+                    text.placeholder = input.placeholder;
+                    text.type = input.hidecontent === true ? "password" : "text";
 
-                break;
-        }
-    });
+                    formDiv.appendChild(text);
 
-    typeof parent === "string"
-        ? document.querySelector(parent).appendChild(formDiv)
-        : parent.appendChild(formDiv)
+                    break;
+            }
+        });
+
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(formDiv)
+            : parent.appendChild(formDiv)
+    }
 }

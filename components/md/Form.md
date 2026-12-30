@@ -1,17 +1,9 @@
-## API - useStyles
 ```javascript
-Form.useStyles();
-```
-
-## API - create
-```javascript
-Form.create({
+const form = new Form({
     parent: "",
-    id: "",
     inputs: [
         {
             type: "text",
-            id: "",
             placeholder: "",
             hidecontent: ""
         }
