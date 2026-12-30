@@ -1,6 +1,6 @@
 import { applyStyles } from "../internal/applyStyles.js"
 
-export function useStyles() {
+function useStyles() {
     applyStyles(`
         .menu-bar {
     all: unset;
@@ -100,4 +100,41 @@ export function useStyles() {
     background-color: rgba(255, 255, 255, 0.15);
 }
     `)
+}
+
+useStyles();
+
+export class MenuBar {
+    constructor(options = {}) {
+        const parent = options.parent;
+        const items = options.items;
+        
+        const menuBarDiv = document.createElement("div");
+        menuBarDiv.className = "menu-bar";
+        
+        items.forEach(item => {
+            const menuItem = document.createElement("span");
+            menuItem.className = "menu-item";
+            menuItem.textContent = item.heading;
+            
+            const menuDropdown = document.createElement("div");
+            menuDropdown.className = "dropdown";
+            menuItem.appendChild(menuDropdown);
+            
+            item.buttons.forEach(button => {
+                const itemButton = document.createElement("button");
+                itemButton.textContent = button.text;
+                itemButton.onclick = () => {
+                    button.onclick()
+                }
+                menuDropdown.appendChild(itemButton);
+            })
+            
+            menuBarDiv.appendChild(menuItem);
+        });
+        
+        typeof parent === "string"
+            ? document.querySelector(parent).appendChild(menuBarDiv)
+            : parent.appendChild(menuBarDiv)
+    }
 }
