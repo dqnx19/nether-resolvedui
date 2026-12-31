@@ -6,6 +6,13 @@ function useStyles() {
             display: flex;
             flex-direction: column;
             padding: 20px;
+            gap: 20px;
+            background-color: var(--bg);
+            border-radius: 10px;
+        }
+            
+        .contact-card:hover {
+            background-color: var(--bg-hover);
         }
 
         .contact-card * {
@@ -15,11 +22,16 @@ function useStyles() {
         .contact-card .item {
             display: flex;
             flex-direction: row;
+            gap: 20px;
         }
 
         .contact-card .item img {
             width: 32px;
             height: 32px;
+        }
+            
+        .contact-card .item a {
+            text-decoration: none;
         }
     `)
 }
