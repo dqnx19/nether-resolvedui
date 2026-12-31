@@ -11,8 +11,6 @@ import { CopyBox } from "./components/js/CopyBox.js";
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
-const maindb = await fetch("json/pages.json").then(r => r.json());
-
 const app = new App({
     language: "en",
     theme: "dark",
