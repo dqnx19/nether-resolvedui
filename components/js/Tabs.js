@@ -125,9 +125,11 @@ export class Tabs {
                 content.classList.add("active");
             });
 
-            const buttonImage = document.createElement("img");
-            buttonImage.src = tab.image;
-            button.appendChild(buttonImage);
+            if (tab.image) {
+                const buttonImage = document.createElement("img");
+                buttonImage.src = tab.image;
+                button.appendChild(buttonImage);
+            }
 
             const buttonTitle = document.createElement("span");
             buttonTitle.textContent = tab.title;
