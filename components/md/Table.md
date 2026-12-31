@@ -1,4 +1,15 @@
-## API - useStyles
 ```javascript
-Table.useStyles()
+const table = new Table({
+    parent: "",
+    head: [
+        [
+            { colspan: "", rowspan: "", text: "" }
+        ]
+    ],
+    body: [
+        [
+            { colspan: "", rowspan: "", text: "" }
+        ]
+    ]
+})
 ```
