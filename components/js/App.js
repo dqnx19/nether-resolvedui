@@ -80,37 +80,28 @@ export class App {
         return document.body;
     }
 
-    setTheme(options = {}) {
-        const theme = options.theme ?? "light";
-
+    setTheme(theme) {
         const body = document.body;
-        if (body) body.dataset.theme = theme;
+        if (body) body.dataset.theme = theme ?? "light";
     }
 
-    setLanguage(options = {}) {
-        const language = options.language;
-
+    setLanguage(language) {
         const body = document.body;
         if (body) body.dataset.language = language;
     }
 
-    setFont(options = {}) {
-        const font = options.font ?? "jetbrains-mono";
+    setFont(font) {
 
         if (document.body) {
-            document.body.dataset.font = font;
+            document.body.dataset.font = font ?? "jetbrains-mono";
         }
     }
 
-    setTitle(options = {}) {
-        const title = options.title;
-
+    setTitle(title) {
         document.title = title;
     }
 
-    scroll(options = {}) {
-        const position = options.position;
-
+    scroll(position) {
         let positionFromTop;
 
         if (position === "top") {
@@ -125,9 +116,7 @@ export class App {
         });
     }
 
-    parseMarkdown(options = {}) {
-        const input = options.input;
-
+    parseMarkdown(input) {
         const output = marked.parse(input);
         return output;
     }

@@ -8,41 +8,25 @@ const app = new App({
 ```
 
 ```javascript
-app.getAppRoot();
+app.setTheme("") // new application theme
 ```
 
 ```javascript
-app.setTheme({
-    theme: "" // new application theme
-})
+app.setLanguage("") // new application language
 ```
 
 ```javascript
-app.setLanguage({
-    language: "" // new application language
-})
+app.setFont("") // app font
 ```
 
 ```javascript
-app.setFont({
-    font: "" // app font
-})
+app.setTitle("")
 ```
 
 ```javascript
-app.setTitle({
-    title: ""
-})
+app.parseMarkdown("") // markdown
 ```
 
 ```javascript
-app.parseMarkdown({
-    input: "" // markdown
-})
-```
-
-```javascript
-app.scroll({ 
-    position: "" // "top" or "bottom"
-}) 
+app.scroll("") // "top" or "bottom"
 ```
