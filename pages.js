@@ -41,12 +41,6 @@ const footer = new Footer({
             onclick: () => {
                 showComponents();
             }
-        },
-        {
-            image: "img/links-icons/about.svg",
-            onclick: () => {
-                showAbout();
-            }
         }
     ]
 })
@@ -66,11 +60,6 @@ function showHome() {
                 heading: "Components",
                 image: "img/links-icons/components.svg",
                 onclick: () => { showComponents() }
-            },
-            {
-                heading: "About",
-                image: "img/links-icons/about.svg",
-                onclick: () => { showAbout() }
             }
         ]
     });
@@ -99,20 +88,6 @@ async function showComponents() {
                 `
             }
         }))
-    })
-}
-
-function showAbout() {
-    vorxel.scrollUp();
-    vorxel.setTitle("About - Nether Web UI");
-    vorxel.setHTML({
-        selector: "main",
-        content: ""
-    })
-
-    new ContactCard({
-        parent: "main",
-        website: "web-ui.nether.click"
     })
 }
 
