@@ -1,48 +1,34 @@
 import * as vorxel from "https://vorxel.nether.click/vorxel/vorxel.js"
-import * as App from "./components/js/App.js"
-import * as Headings from "./components/js/Heading.js"
-import * as Cards from "./components/js/Cards.js"
-import * as Tabs from "./components/js/Tabs.js"
-import * as Header from "./components/js/Header.js"
-import * as Main from "./components/js/Main.js"
-import * as Footer from "./components/js/Footer.js"
-import * as ContactCard from "./components/js/ContactCard.js"
-import * as CopyBox from "./components/js/CopyBox.js"
-import * as List from "./components/js/List.js"
 
-App.useStyles();
-Headings.useStyles();
-Cards.useStyles();
-Tabs.useStyles();
-Header.useStyles();
-Main.useStyles();
-Footer.useStyles();
-ContactCard.useStyles();
-CopyBox.useStyles();
-List.useStyles();
-
-CopyBox.setupMarkdown();
+import { App } from "./components/js/App.js";
+import { Cards } from "./components/js/Cards.js";
+import { Tabs } from "./components/js/Tabs.js";
+import { Header } from "./components/js/Header.js";
+import { Main } from "./components/js/Main.js";
+import { Footer } from "./components/js/Footer.js";
+import { ContactCard } from "./components/js/ContactCard.js";
+import { CopyBox } from "./components/js/CopyBox.js";
 
 vorxel.setFavicon({ url: "img/icons/favicon.svg" });
 
 const maindb = await fetch("json/pages.json").then(r => r.json());
 
-App.create({
+const app = new App({
     language: "en",
     theme: "dark",
     font: "jetbrains-mono"
 })
 
-Header.create({
+const header = new Header({
     logo: "img/icons/favicon.svg"
 })
 
-Main.create()
+const main = new Main();
 
 import { setAppDrawerContent } from "https://nether.click/js/import-app-drawer.js"
 setAppDrawerContent();
 
-Footer.create({
+const footer = new Footer({
     screens: [
         {
             image: "img/icons/favicon.svg",
@@ -65,10 +51,6 @@ Footer.create({
     ]
 })
 
-window.showHome = showHome
-window.showComponents = showComponents
-window.showAbout = showAbout
-
 function showHome() {
     vorxel.scrollUp();
     vorxel.setTitle({ title: "Nether Web UI" });
@@ -77,19 +59,20 @@ function showHome() {
         content: ""
     })
 
-    Cards.create({
+    const cards = new Cards({
         parent: "main",
-        id: "links",
-        cards: []
-    });
-
-    maindb.forEach(page => {
-        Cards.addCard({
-            onclick: page.func,
-            image: `img/links-icons/${page.techname}.svg`,
-            heading: page.name,
-            parent: "links"
-        })
+        cards: [
+            {
+                heading: "Components",
+                image: "img/links-icons/components.svg",
+                onclick: () => { showComponents() }
+            },
+            {
+                heading: "About",
+                image: "img/links-icons/about.svg",
+                onclick: () => { showAbout() }
+            }
+        ]
     });
 }
 
@@ -101,28 +84,22 @@ async function showComponents() {
         content: ""
     })
 
-    Tabs.create({
-        parent: "main",
-        id: "components",
-        tabs: []
-    })
-
     const components = await fetch("json/components.json").then(r => r.json());
 
-    for (const component of components) {
-        const readme = await fetch(`components/md/${component}.md`)
-            .then(r => r.text());
-
-        Tabs.addTab({
-            title: component,
-            id: component,
-            parent: "components",
-            innerHTML: `
-                ${CopyBox.create({ language: "JavaScript", code: `import * as ${component} from "${window.location.origin}/components/js/${component}.js"` }).outerHTML}
-                ${App.parseMarkdown({ input: readme })}
+    new Tabs({
+        parent: "main",
+        tabs: await Promise.all(components.map(async component => {
+            const readme = await fetch(`components/md/${component}.md`).then(r => r.text());
+            
+            return {
+                title: component,
+                innerHTML: `
+                    ${new CopyBox({ language: "JavaScript", code: `import {${component}} from "${window.location.origin}/components/js/${component}.js"` }).outerHTML}
+                    ${app.parseMarkdown({ input: readme })}
                 `
-        });
-    }
+            }
+        }))
+    })
 }
 
 function showAbout() {
@@ -133,7 +110,7 @@ function showAbout() {
         content: ""
     })
 
-    ContactCard.create({
+    new ContactCard({
         parent: "main",
         website: "web-ui.nether.click"
     })
