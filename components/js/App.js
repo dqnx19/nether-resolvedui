@@ -108,6 +108,23 @@ export class App {
         document.title = title;
     }
 
+    scroll(options = {}) {
+        const position = options.position;
+
+        let positionFromTop;
+
+        if (position === "top") {
+            positionFromTop = 0;
+        } else if (position === "bottom") {
+            positionFromTop = document.documentElement.scrollHeight;
+        }
+
+        window.scrollTo({
+            behavior: "smooth",
+            top: positionFromTop
+        });
+    }
+
     parseMarkdown(options = {}) {
         const input = options.input;
 

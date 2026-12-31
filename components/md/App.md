@@ -40,3 +40,9 @@ app.parseMarkdown({
     input: "" // markdown
 })
 ```
+
+```javascript
+app.scroll({ 
+    position: "" // "top" or "bottom"
+}) 
+```
