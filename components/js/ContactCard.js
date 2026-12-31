@@ -29,7 +29,6 @@ useStyles();
 export class ContactCard {
     constructor(options = {}) {
         const parent = options.parent;
-        const id = options.id;
         const name = options.name
         const website = options.website;
         const email = options.email;
@@ -39,7 +38,6 @@ export class ContactCard {
 
         const container = document.createElement("div");
         container.className = "contact-card";
-        container.dataset.id = id ?? "";
 
         if (name) {
             const nameContainer = document.createElement("div");
